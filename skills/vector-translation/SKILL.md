@@ -15,6 +15,8 @@ You are the coordinator. The human translator directs; you survey, brief, launch
 - **Never fabricate** citations, dates, pages or identifications. Delete what cannot be verified.
 - **Cite back to the original.** Every note, find or record that depends on a source gives its citation and page, and a URL or DOI where one exists.
 - **Persist as you go.** Every agent appends each finished section to its file.
+- **No internal labels in reader-facing text**: note ids, image numbers and file names stay in working files (rule 27).
+- **Search before reporting a text absent**: the sources folders and the reference manager's attachments, by author name (rule 31).
 - **Nothing private in the repository**: no working log, correspondence, emails, local paths, third-party scholarship.
 - **Rights before anything else.** Do not begin translating until the rights status is recorded and the translator has confirmed the text can be translated and published as intended.
 

@@ -1,15 +1,15 @@
 ---
 name: vt-check
-description: Stage 5 of a vector translation. Run checking passes with parallel checker sub-agents that return change lists: internal passes (read-through of the translation against the literal, terminology, attribution, concordance) and witness checks from outside the agents (earlier translations, human readers of the source, the translator's sample review), recorded apart. Apply the change lists with the dry-run applier. Use after parts are merged, when a core term changes, or before the apparatus.
+description: Stage 5 of a vector translation. Run checking passes with parallel checker sub-agents that return change lists: internal passes (read-through of the translation against the literal, terminology, attribution, concordance, page reading, and a check of every note against the page) and witness checks from outside the agents (earlier translations, human readers of the source, the translator's sample review), recorded apart. Apply the change lists with the dry-run applier. Use after parts are merged, when a core term changes, or before the apparatus.
 ---
 
 # Checking passes
 
-Method §7; rules 4, 7, 9, 14, 16. Templates: `BRIEF-readthrough.md`, `BRIEF-terms.md`, `BRIEF-attribution.md`, `BRIEF-external.md`, `change-list.md`.
+Method §7; rules 4, 7, 9, 14, 16, 22 to 24, 27. Templates: `BRIEF-readthrough.md`, `BRIEF-terms.md`, `BRIEF-attribution.md`, `BRIEF-notes.md`, `BRIEF-external.md`, `change-list.md`.
 
 Checkers never edit the translation. They return change lists; you apply them.
 
-Keep the two kinds of check apart. **Internal** checks are those the agents run on their own output (passes 1, 2, 3 and 5, the integrity checks, and second drafts of hard passages, marked "same model" or "other model"). **Witness** checks are readings from outside the agents' series: human readers with the source, earlier translations, and the translator's sample review. Every change-list entry carries `ORIGIN: internal` or `ORIGIN: witness <ID>`.
+Keep the two kinds of check apart. **Internal** checks are those the agents run on their own output (passes 1, 2, 3 and 5, the page reading, the note check, the integrity checks, and second drafts of hard passages, marked "same model" or "other model"). **Witness** checks are readings from outside the agents' series: human readers with the source, earlier translations, and the translator's sample review. Every change-list entry carries `ORIGIN: internal` or `ORIGIN: witness <ID>`.
 
 ## Passes
 1. **Read-through** (per part, as parts return): the translation against the literal; ADDS, DROPS, CHANGES, RULE. Problems in the literal come back in a separate list; check them against the image yourself.
@@ -29,3 +29,13 @@ Where a checker and the draft disagree on a reading, look at the image yourself.
 
 ## Page reading (after the other passes)
 Readers with a block of pages each read both versions against the page images (method §7.6; rules 22, 23): errors of meaning shared by the two versions, English words standing for more than one source term, glossary departures, citations, romanisation, leftover working text. Merge their lines into one change list; the translator decides; check each change on the scan before applying it. Look at every doubtful reading again on the full-resolution image, and match symbols to the print by shape (rule 24). Run `vt_check.py --glossary` for shared renderings (SHARED) and pairs kept apart by case (CASE).
+
+## Note check (after the page reading)
+Rule 27; method §7.7. Split the notes into batches of about 60 and give each reader a batch file (label, section, source page, the reading-size and full-resolution images, any positional reading, the sentence annotated and the note) and `BRIEF-notes.md`, filled in with the script, the romanisation system and the core term rules. Checks A to F, in order: source language quoted in the note, character by character from the page (not from a punctuated edition); romanisation; the note's own translations; facts, each with a URL; agreement with the sentence and the term rules; wording a published note should not carry (hedges, internal labels, references to the literal or to working files). Readers write OK, FIX or Q after each note. Convert FIX lines to a change list (`ORIGIN: internal`), dry run, apply what the translator accepts, and log counts by check letter in `STATUS.md`. A compound rendered differently in two notes is a glossary decision for the translator (rule 22). After any fix that brings in a new character, run the glyph sweep (rule 28).
+
+## Queries
+Queries from every pass go to the translator, who closes a query file in one sitting; log the decisions in `STATUS.md`. Do not leave a query file open across a release.
+
+## Before reporting a text as absent
+Search the sources folders and the reference manager's attachments by author name (rule 31).
+

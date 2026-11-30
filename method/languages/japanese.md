@@ -12,6 +12,8 @@ From the Kuki translation (pre-war Iwanami printing, vertical text, old orthogra
 - Each image is a two-page spread. Read the right page first, columns right to left. The mapping from image (コマ) to printed page is a formula of the form: odd page p is the left page of image (p+a)/2, even page p the right page of image (p+a+1)/2. Work out *a* from two pages and test it on a third.
 - OCR of pre-war vertical text is unusable as a source (rule 1). Keep it for searching. A tesseract OCR read the columns as horizontal lines; the National Diet Library's own full-text search finds passages its downloadable OCR does not give; a positional reading by macOS Vision is far better for search (method §2), though it misreads single pre-war forms (的 as 約, 龜 as 絶) and Latin.
 - Old character forms (樣, 據, 獨) are kept as printed in quotations of the Japanese; search should read old forms as new.
+- Notes quoting the Japanese or classical Chinese drift towards modern texts. The Kuki note check found post-war forms for pre-war ones (黑, 竝, 淺, 釀), missing iteration marks (々), and classical Chinese punctuated with commas from a modern edition where the 1948 page has only reading marks (kunten), or the reverse. Copy quotations from the page; give a received text, if it is needed, in a separate clause (rule 27).
+- Where Kuki glosses a European term in katakana ruby, the page prints no Greek or Latin; a note that supplies the original says that it does.
 
 ## Conventions used for Kuki
 - Page markers `[p. N]`; image markers `[コマ N]` beside the first page marker on each spread.
@@ -27,4 +29,4 @@ From the Kuki translation (pre-war Iwanami printing, vertical text, old orthogra
 - Record in the glossary which European term the author is rendering where he says so (偶然 for *Zufall*, *hasard*; 原始偶然 for Schelling's *Urzufall*; 實存 for *Existenz*).
 
 ## Book
-- Font stack for the Kuki book: EB Garamond, Hiragino Mincho ProN for Japanese, Gentium for Greek, STIX and Apple Symbols for logic and *Book of Changes* hexagram signs. Four rare Chinese characters fell back to STSong. Run the glyph sweep.
+- Font stack for the Kuki book: EB Garamond, Hiragino Mincho ProN for Japanese, Gentium for Greek, STIX and Apple Symbols for logic and *Book of Changes* hexagram signs. Four rare Chinese characters fell back to STSong. One further character, 𩨒 (bone radical with 几, in a quotation from the *Liezi*), came in with a correction to a note and needed Hanazono Mincho (HanaMinA, HanaMinB) as a fallback for that character alone. Run the glyph sweep after every correction that brings in a new character (rule 28).

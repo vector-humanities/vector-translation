@@ -11,7 +11,10 @@ Checks:
   footnotes  every [^label] marker has exactly one definition, every definition
              is used, and every definition begins with the translator's prefix
   banned     em and en dashes (an en dash between digits is allowed) and the
-             banned words and constructions (built-in list, extendable with --banned)
+             banned words and constructions (built-in list, extendable with --banned);
+             in footnote definitions, warnings for hedges a check could resolve,
+             image numbers, mentions of the literal or readable version, and
+             note ids such as c3s14-1 (rule 27)
   glossary   for each glossary row, counts of the agreed English and of each
              listed competitor, to show drift; then any English rendering
              given for more than one source term. Renderings that differ only
@@ -38,6 +41,13 @@ BANNED_WORDS = [
     r"\bthe tension between\b", r"\bchosen,? not found\b",
 ]
 SOFT = [r"\bnot \w+(?: \w+)?, but\b", r"\bnot merely\b", r"\bworse than\b"]
+# Wording a published note should not carry (rule 27): hedges a check could
+# resolve, and working labels. Reported as warnings, since some uses are right.
+NOTE_SOFT = [
+    r"\bnot certain\b", r"\breading uncertain\b", r"\bhas not been checked\b",
+    r"\bcheck (?:it )?(?:against|before)\b[^.]*\bcit", r"\bapparently a misprint\b",
+    r"コマ", r"\b(?:readable|literal) version\b", r"\b[a-z]\d+s\d+-\d+\b",
+]
 
 
 def check_pages(text, skip):
@@ -101,6 +111,11 @@ def check_banned(text, extra):
         for pat in SOFT:
             for m in re.finditer(pat, line, re.I):
                 warnings.append(f"line {i}: {m.group(0)!r} (check)")
+        note = DEF.match(line)
+        if note:
+            for pat in NOTE_SOFT:
+                for m in re.finditer(pat, note.group(2), re.I):
+                    warnings.append(f"line {i}: {m.group(0)!r} in a note (rule 27)")
     return faults, warnings
 
 

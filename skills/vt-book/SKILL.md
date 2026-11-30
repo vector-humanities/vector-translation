@@ -25,7 +25,7 @@ path/to/vector-book/vbook check <book> --report
 path/to/vector-book/vbook sweep <book>
 ```
 
-`book/BUILD.md` must report notes set equal to notes defined, figures set equal to figures in the sources, and no missing glyphs. Send any fault to the design side; do not work round it in the text unless the fault is in the text.
+`book/BUILD.md` must report notes set equal to notes defined, figures set equal to figures in the sources, and no missing glyphs. Run the sweep again after any correction that brings in a new character; ask the design side for a fallback font for that character rather than substituting a similar one (rule 28). Send any fault to the design side; do not work round it in the text unless the fault is in the text.
 
 ## Design
 `vbook samples <book>` sets the book in each template. The translator chooses; log the choice in `STATUS.md` and ask the design side to set `[design]`.
@@ -42,7 +42,11 @@ Apply the proposed change lists straight from the return: `python3 tools/vt_appl
 `python3 tools/vt_bookcheck.py <book>` checks the typeset PDF against the translation's own text, independently of Vector Book: every word in order, every note, every heading. Run it when the translator asks, before marking a return ANSWERED, and before sign-off. With `--write` it records findings as `proof/check-NN.md`, LAYOUT items addressed to the book side, in the return format; tell the book side. Close each item after the rebuild that fixes it.
 
 ## Publication of the literal
-The book sets the translation only. The literal version is published as a file, the Markdown with its page markers, alongside the translation in the repository and the deposit (method §9, rule 21).
+The book sets the translation only. The literal version is published as a file, the Markdown with its page markers, alongside the translation in a public repository or on the research bench (method §9, rule 21).
+
+## Version and deposit
+- The publisher sets the book's version in `[imprint] edition`, printed on the imprint page. Corrections raise the third figure; new apparatus or a revised section raises the second. Tell the publisher when a change calls for a new version.
+- Deposit (method §9, rule 29): the translator decides what is deposited before anything is published. Reserve the DOI on the draft record; the publisher puts it in `[imprint] doi` (and the citation line in `[imprint] cite`); rebuild and check; upload the PDF; compare the repository's checksum with the local file; publish. Zenodo has no translator role: author as creator, translator as contributor (Editor), named in the description. Take counts quoted in the README and the description from the build of the deposited file.
 
 ## Gates
 - **Text gate:** the translation checks pass and the translator signs off the text in `STATUS.md`; then set `handover = "final"`.

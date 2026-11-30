@@ -17,8 +17,8 @@ The first vector translation. A summary of what was done, for comparison with la
 - Book: three design samples, one chosen; a 250-page book built with Pandoc and Typst.
 
 ## Output
-- Translation of about 98,000 words with 480 translator's notes, and a literal version, sentence by sentence; both on the research bench (rule 21).
-- A 238-page book, front matter in roman numerals, built with Vector Book.
+- Translation of 96,603 words (in the deposited build) with 481 translator's notes, and a literal version, sentence by sentence; both on the research bench (rule 21).
+- A 238-page book, front matter in roman numerals, built with Vector Book: preliminary edition, version 1.1, deposited on Zenodo, [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692) (rule 29).
 
 ## Cost
 - Background agents used about 4.8 million tokens, about 3.9 million of them for translation. Work in the coordinating session was not counted. Later runs should record costs per stage (method §10).
@@ -30,9 +30,13 @@ The first vector translation. A summary of what was done, for comparison with la
 - **Positional reading** (12 November): macOS Vision read all 331 pages, a box for each character, with IIIF annotations on the library's canvases (method §2).
 - **Notes** (27 November): fourteen notes, chosen by the translator, checked on the full-resolution images and against primary sources; a wrong page number (Poincaré) and two digrams printed reversed were corrected.
 - **Book** (27 November): Translator's Preface, Translator's Note and Chronology in roman numerals; an epigraph from Kuki's gravestone; the unchecked concordance taken out of the book and kept in the repository.
+- **Queries closed** (27 November): the translator went through the queries left by the separation passes in one sitting: "ground" kept for 理由 and 根據 alone, free-standing 偶然 as "contingency" in Chapter 3 §14 and the Conclusion; 17 lines changed in 5 files.
+- **Every note** (27 November, rule 27): eight readers checked all 481 notes against the page and the sources, checks A to F: 427 correct, 47 fixes (24 transcription, 11 facts, 9 consistency, 3 wording), 11 queries; 45 fixes applied. The note check also found 必然－偶然者 rendered two ways, and the translator fixed "the necessary-contingent" throughout. One correction (肌 to 𩨒) needed a font for a single character (rule 28). The text after this check is version 1.1.
+- **Deposit** (28 November, rule 29): DOI reserved, printed on the imprint page and back cover, PDF uploaded and checked by checksum, then published under CC BY 4.0; the book alone, the literal version staying on the bench. The record links the page images (NDL, doi:10.11501/1037966), this method, Vector Book and the bench.
 
 ## Open
 - Not yet checked against the *Collected Works* or against Omodaka's French in full; the 1935 and 1948 printings not compared.
-- Most notes not yet checked against their sources.
+- Monographs on the book not consulted: Ebersolt, *Contingence et communauté* (2021, print only) and the Japanese monographs of Murakami (2006), Furukawa (2015) and Miyano (2019); to be named in the Translator's Note in version 1.2 (rule 30).
+- The chronology gives Kuki's 1929 post at Kyoto as lecturer where Nara (2004) has assistant professor; to be checked against a Japanese source.
 - About 590 source words still to be added to the literal at first use (rule 21).
 - The translator read samples and particular passages, and decided every change from the page reading, but did not read every sentence against the image. The sample review in method §10 was not run.

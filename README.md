@@ -20,9 +20,9 @@ Vector translation borrows a working comparison from software reverse engineerin
 | | |
 |---|---|
 | [`method/method.md`](method/method.md) | The procedure, stage by stage, with a checklist |
-| [`method/rules.md`](method/rules.md) | Twenty-seven rules, each with the incident behind it |
+| [`method/rules.md`](method/rules.md) | Thirty-two rules, each with the incident behind it |
 | [`method/languages/`](method/languages/) | Notes for [Japanese](method/languages/japanese.md) and [German](method/languages/german.md) sources |
-| [`method/case-kuki.md`](method/case-kuki.md) | The first run and its November revision, in figures |
+| [`method/case-kuki.md`](method/case-kuki.md) | The first run, its November revision and the deposited book, in figures |
 | [`skills/`](skills/) | Claude Code skills: a coordinator and one per stage |
 | [`templates/`](templates/) | Briefs, conventions sheet, glossary, survey, fact sheet, status, project `AGENTS.md`, Vector Book `book.toml` |
 | [`tools/`](tools/) | `vt_check.py`, `vt_apply.py`, `vt_assemble.py`, `vt_corpus.py`, `vt_bookcheck.py` (Python 3, standard library only; the book check needs `pdftotext`) |
@@ -37,9 +37,9 @@ Vector translation borrows a working comparison from software reverse engineerin
 | 2 | Pilot and conventions: pilot section, register page, core terms, decision sheet, glossary | `vt-pilot` | register, terms, every convention |
 | 3 | Brief and batches: partition by headings, shared brief, parallel drafting | `vt-brief` | partition, hard passages |
 | 4 | Merge and integrity checks, per part as it returns | `vt-merge` | new terms |
-| 5 | Checking passes: read-through, terms, attributions, witness checks, concordance, and a page reading of both versions against the images | `vt-check` | disputed readings, separations of shared words |
+| 5 | Checking passes: read-through, terms, attributions, witness checks, concordance, a page reading of both versions against the images, and every note against the page | `vt-check` | disputed readings, separations of shared words, queries |
 | 6 | Apparatus: preface from a fact sheet, Translator's Note, appendices, figures | `vt-apparatus` | scope and contents |
-| 7 | Book: handover to [Vector Book](https://github.com/vector-humanities/vector-book) through `book.toml`, builds from the first chapter, design samples, proof | `vt-book` | design, sign-off |
+| 7 | Book: handover to [Vector Book](https://github.com/vector-humanities/vector-book) through `book.toml`, builds from the first chapter, design samples, proof, version and deposit | `vt-book` | design, sign-off, what is deposited |
 
 The coordinator skill, `vector-translation`, routes between them.
 
@@ -55,7 +55,7 @@ python3 tools/vt_apply.py fixes-*.md --target translation=text/translation.md --
 python3 tools/vt_assemble.py text/translation --front front --back back -o build/translation.md
 ```
 
-`vt_apply.py` is a dry run unless given `--write`, and refuses any change whose old text does not match exactly once. `vt_check.py --glossary` counts each term's rendering and its competitors, reports any English rendering given for more than one source term, and counts renderings that differ only by case (Ground, ground) separately.
+`vt_apply.py` is a dry run unless given `--write`, and refuses any change whose old text does not match exactly once. `vt_check.py --glossary` counts each term's rendering and its competitors, reports any English rendering given for more than one source term, and counts renderings that differ only by case (Ground, ground) separately. In footnotes it warns of hedges a check could resolve, image numbers, note ids and mentions of the literal or readable version (rule 27).
 
 ## Research bench
 
@@ -63,7 +63,7 @@ A translation is read and worked through on a research bench built from [bench-k
 
 ## Status
 
-Version 0.1.2, November 2026, distilled from one complete run, Kuki, and its revision in November (rules 22 to 26; see `CHANGELOG.md`). The second, from German, is Florens Christian Rang's essay on carnival and his letter to Walther Rathenau (*Die Kreatur* 2, 1927/28): source survey and translation corpus done, the pilot with the translator.
+Version 0.1.3, November 2026, distilled from one complete run, Kuki, its revision in November (rules 22 to 26) and the note check and deposit of its book (rules 27 to 31; see `CHANGELOG.md`). The Kuki book, version 1.1, is on Zenodo: [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692). The second, from German, is Florens Christian Rang's essay on carnival and his letter to Walther Rathenau (*Die Kreatur* 2, 1927/28): source survey and translation corpus done, the pilot with the translator.
 
 ## Citation
 

@@ -90,9 +90,9 @@
         <li><b>Pilot and conventions</b><span>The coordinator translates an opening section closely. The register is approved on a sample page, core terms are fixed against the corpus, and footnotes, brackets, citation form and verse are decided once.</span><em class="decides">Translator decides: register, terms, conventions</em></li>
         <li><b>Brief and batches</b><span>A shared brief for each batch; parts of about ten spreads bounded by headings; six to eight agents at a time, each writing the literal version, then the translation, then notes for the editor.</span></li>
         <li><b>Merge and integrity checks</b><span>The coordinator merges the parts in order and runs scripted checks: page markers continuous, every note defined once, banned words absent, competing renderings of each term counted. Backups before every merge.</span></li>
-        <li><b>Checking passes</b><span>Terminology; translation against literal; comparison with passages quoted in published translations and scholarship; attributions; a concordance with the standard edition; last, a reading of both versions against the page images. Each pass returns a change list, and each change records its origin: an internal check the agents ran, or a witness (a reader with the source, an earlier translation, the translator's sample review).</span><em class="decides">Translator decides: disputed readings</em></li>
+        <li><b>Checking passes</b><span>Terminology; translation against literal; comparison with passages quoted in published translations and scholarship; attributions; a concordance with the standard edition; then a reading of both versions against the page images; last, every translator's note read against the page and its sources. Each pass returns a change list, and each change records its origin: an internal check the agents ran, or a witness (a reader with the source, an earlier translation, the translator's sample review).</span><em class="decides">Translator decides: disputed readings, queries</em></li>
         <li><b>Apparatus</b><span>A preface written from a sourced fact sheet; the Translator's Note; notes on translation choices; contents of the printing; concordance; index of persons and works; glossary; figures.</span><em class="decides">Translator decides: contents and scope</em></li>
-        <li><b>Book</b><span>Handover to <a href="https://github.com/vector-humanities/vector-book">Vector Book</a> through a <code>book.toml</code> manifest: a typeset build from the first merged chapter on, design samples, a sweep for missing glyphs, covers. The book side sends faults back as numbered returns, answered item by item; a post-design check reads the typeset book against the translation, word by word; the text and the book are signed off separately.</span><em class="decides">Translator decides: design and sign-off</em></li>
+        <li><b>Book</b><span>Handover to <a href="https://github.com/vector-humanities/vector-book">Vector Book</a> through a <code>book.toml</code> manifest: a typeset build from the first merged chapter on, design samples, a sweep for missing glyphs, covers. The book side sends faults back as numbered returns, answered item by item; a post-design check reads the typeset book against the translation, word by word; the text and the book are signed off separately. The book carries its own version number, and is deposited with its DOI printed in it.</span><em class="decides">Translator decides: design, sign-off, what is deposited</em></li>
       </ol>
       <p class="src-link indent"><a href="https://github.com/vector-humanities/vector-translation/blob/main/method/method.md">method/method.md</a></p>
     </div>
@@ -120,6 +120,10 @@
         <li><b>One English word for each term</b><span>A reading of every page found 180 places where one English word stood for two of Kuki's terms, among them "ground", "encounter", "moment" and "determination". Separating them took over 700 edits. Each glossary term now gets its own English word before the first batch, and the check reports any word the glossary gives twice.</span></li>
         <li><b>Read both versions against the images last</b><span>The read-through compares the translation with the literal, so it cannot see a fault the two share. Ten readers working page by page from the images after every other pass found 28 errors of meaning.</span></li>
         <li><b>Settle doubts at full resolution</b><span>Three of four readings left doubtful on reader crops were settled at once on the full-resolution page. Two of Kuki's digrams had been printed upside down because their Unicode characters were chosen by name, not by shape.</span></li>
+        <li><b>Check every note against the page</b><span>The page reading of the text did not catch faults in the notes. Eight readers then checked all 481 against the page and the sources: 427 were right, 47 needed a fix, 11 went to the translator. Half the fixes were transcriptions, such as classical Chinese punctuated from a modern edition and post-war character forms.</span></li>
+        <li><b>Sweep the glyphs after a new character</b><span>A correction brought in <span class="jp-inline">𩨒</span>, which none of the book's fonts had. It got a fallback font of its own, rather than a similar character.</span></li>
+        <li><b>Reserve the DOI, print it, then deposit</b><span>The Kuki book carries its DOI on the imprint page and the cover. Files cannot be changed once a record is published, so what goes into the deposit is decided first, and every count in the description is taken from the deposited build.</span></li>
+        <li><b>Say what was not consulted</b><span>The checks read digitised material. A French monograph on the book is in print only, and three Japanese monographs were not read; the Translator's Note is to name them in the next version.</span></li>
         <li><b>Build the book from the first chapter</b><span>Tables that could not break across pages, notes lost from captions and missing glyphs all surfaced at the end.</span></li>
       </ol>
       <p class="src-link"><a href="https://github.com/vector-humanities/vector-translation/blob/main/method/rules.md">method/rules.md</a></p>
@@ -156,7 +160,7 @@
           <p>The documents each project fills in before agents start.</p>
           <dl>
             <dt>BRIEF-translate.md</dt><dd>Brief shared by every translating agent</dd>
-            <dt>BRIEF-readthrough.md · BRIEF-terms.md</dt><dd>Briefs for the checking passes</dd>
+            <dt>BRIEF-readthrough.md · BRIEF-terms.md · BRIEF-notes.md</dt><dd>Briefs for the checking passes, the note check among them</dd>
             <dt>conventions.md</dt><dd>The decisions to make before the pilot</dd>
             <dt>glossary.csv</dt><dd>Binding terms, read by briefs and checks</dd>
             <dt>change-list.md · STATUS.md</dt><dd>Correction format with origin; dated project status</dd>
@@ -172,7 +176,7 @@
           <p>Five scripts in the Python standard library, run by the coordinator.</p>
           <dl>
             <dt>vt_apply.py</dt><dd>Applies change lists. Each OLD must match its file exactly once; a dry run reports the matches, by origin (internal checks or witnesses), before anything is written.</dd>
-            <dt>vt_check.py</dt><dd>Page markers continuous, footnotes paired, dashes and banned words, competing renderings of each term in <code>glossary.csv</code>, and any English word the glossary gives for two terms; renderings that differ only by case are counted apart.</dd>
+            <dt>vt_check.py</dt><dd>Page markers continuous, footnotes paired, dashes and banned words, competing renderings of each term in <code>glossary.csv</code>, and any English word the glossary gives for two terms; renderings that differ only by case are counted apart. In notes, it warns of hedges, image numbers, note ids and mentions of the literal version.</dd>
             <dt>vt_assemble.py</dt><dd>Joins section files, front matter and back matter into the master files, dropping working notes.</dd>
             <dt>vt_corpus.py</dt><dd>Merges the corpus term tables and reports each term's attested renderings, with their sources, against the glossary.</dd>
             <dt>vt_bookcheck.py</dt><dd>Post-design check: the typeset book against the translation's own text, every word, note and heading, with each difference located.</dd>
@@ -271,6 +275,23 @@
         <h3>The OCR</h3>
         <p>The National Diet Library's OCR of the pre-war vertical text is unreliable, and so it is kept only for searching. It reads <span class="jp-inline">偶然</span> as <span class="jp-inline">借然</span> and <span class="jp-inline">必ず</span> as <span class="jp-inline">流す</span>. Indeed, even search fails for some terms, so that finding every <span class="jp-inline">根據</span> meant reading every page image. A positional reading made with macOS Vision (that is, a box for each character) does better, at least on the pages where it has been checked. Compared with a hand transcription of pp. 1-11, it read <span class="jp-inline">偶然</span> 71 times in 72, <span class="jp-inline">根據</span> 2 in 2 and <span class="jp-inline">必然</span> 31 in 31, and got between 0.86 and 0.94 of each page's characters right. It still misreads Latin, running heads, sideways digits and Kuki's inline figures. It is used for search and for cropping a passage, then, but not as a source.</p>
 
+        <h3>Every note against the page</h3>
+        <p>On 27 November eight readers took the 481 translator's notes, about 60 each, and read every note against the full-resolution page and, for its facts, against a primary source or reference work. They checked in a fixed order: the Japanese, Chinese or European text quoted in the note, character by character; romanisation; the note's own translations; facts, each with a URL; agreement with the sentence annotated; and wording a published note should not carry.</p>
+        <div class="stats">
+          <div><b>427</b><span>correct</span></div>
+          <div><b>47</b><span>fixes</span></div>
+          <div><b>11</b><span>queries</span></div>
+          <div><b>45</b><span>fixes applied</span></div>
+        </div>
+        <p>Of the 47 fixes, 24 were transcriptions, 11 facts, 9 disagreements with the sentence or the term rules, and 3 working text left in a note. The text after this check is the book's version 1.1.</p>
+        <ul class="edits">
+          <li><span class="loc">p. 70 · citation</span>Aristotle's <i>Metaphysics</i> Λ, read as Δ at low resolution, corrected on the full-resolution page.</li>
+          <li><span class="loc">punctuation</span>In nine notes classical Chinese had been copied with the commas of a modern edition, where the 1948 page has only reading marks, or the reverse. Quotations are now copied from the page.</li>
+          <li><span class="loc">p. 30 · character</span><span class="jp-inline">肌</span> in a quotation from the <i>Liezi</i> is <span class="jp-inline">𩨒</span> on the page. No font in the book had it, so it is set from a font added for that one character.</li>
+          <li><span class="loc">fact</span>A note called Nishida and Kuki colleagues at Kyoto. Nishida retired in 1928 and Kuki joined in 1929.</li>
+          <li><span class="loc">term</span>One note explained <span class="jp-inline">者</span> in <span class="jp-inline">必然－偶然者</span> as "entity", while another note and the text had "the necessary-contingent". The translator fixed "the necessary-contingent" throughout.</li>
+        </ul>
+
         <h3>Source words in the literal</h3>
         <p>The published literal is to give the Japanese at the first use of each glossary term in each section (rule 21), in square brackets, since <span class="jp-inline">〔 〕</span> already marks the translator's insertions. For Kuki that is about 590 first uses across 53 sections, each to be checked on the page images. It has not yet been applied.</p>
       </div>
@@ -297,14 +318,14 @@
           <div class="stats">
             <div><b>331</b><span>printed pages</span></div>
             <div><b>14</b><span>parts, two batches of seven</span></div>
-            <div><b>98,000</b><span>words, translation (about)</span></div>
-            <div><b>480</b><span>translator's notes</span></div>
+            <div><b>96,603</b><span>words, translation</span></div>
+            <div><b>481</b><span>translator's notes, each checked</span></div>
             <div><b>116</b><span>read-through fixes</span></div>
             <div><b>22</b><span>figures</span></div>
             <div><b>238</b><span>pages, typeset book</span></div>
             <div><b>4.8M</b><span>tokens of background agent work</span></div>
           </div>
-          <p>Both versions were read in full against the page images in November 2026. Still to be checked against the <i>Kuki Shūzō zenshū</i> and Omodaka Hisayuki's French translation (1966).</p>
+          <p>Both versions were read in full against the page images in November 2026, and every note against the page and its sources. Version 1.1 of the book is on Zenodo, <a href="https://doi.org/10.5281/zenodo.24631692">doi:10.5281/zenodo.24631692</a>. Still to be checked against the <i>Kuki Shūzō zenshū</i> and Omodaka Hisayuki's French translation (1966).</p>
           <p><a href="https://vector-humanities.github.io/kuki-bench/">The research bench, with both versions and the book</a> · <a href="https://vector-humanities.github.io/#projects">The project at Vector Humanities</a></p>
         </div>
       </article>

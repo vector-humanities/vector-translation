@@ -85,7 +85,7 @@ Then run a read-through of that part, translation against literal (7.2), while t
 
 ## 7. Checking passes
 
-Skill: `vt-check`. Templates: `templates/BRIEF-readthrough.md`, `BRIEF-terms.md`, `BRIEF-attribution.md`, `BRIEF-external.md`, `change-list.md`.
+Skill: `vt-check`. Templates: `templates/BRIEF-readthrough.md`, `BRIEF-terms.md`, `BRIEF-attribution.md`, `BRIEF-notes.md`, `BRIEF-external.md`, `change-list.md`.
 
 Checks are of two kinds, recorded apart.
 
@@ -106,7 +106,7 @@ ORIGIN: internal | witness <ID>
 
 `vt_apply.py` reports the changes applied by origin.
 
-Passes 1, 2, 3, 5 and 6 are internal; pass 4 is the witness check.
+Passes 1, 2, 3, 5, 6 and 7 are internal; pass 4 is the witness check.
 
 1. **Terminology pass**, whenever a core term changes: every candidate word checked against the image; only what translates the term in question is changed.
 2. **Read-through**, translation against literal, per part: ADDS, DROPS, CHANGES (sense, hedge, modality, attribution of a view) and RULE (house style). Problems in the literal go in a separate list.
@@ -114,6 +114,9 @@ Passes 1, 2, 3, 5 and 6 are internal; pass 4 is the witness check.
 4. **Witness checks**: each witness's reading compared with ours, passage by passage, differences resolved against the image, the witness recorded in `checks/witness-NN.md`, and attested alternatives recorded in the translation-choices appendix. Witnesses are: earlier translations and quotations from the translation corpus, aligned by page; human readers of the source language, each named with what they read and what they had not seen; and the translator's sample review (§10).
 5. **Concordance** with the standard edition, from every page reference the literature gives with a quotation; anchors graded HIGH, MEDIUM, LOW; a locating rule of thumb, labelled not for citation.
 6. **Page reading**, after the other passes: readers with a block of pages each read both versions against the page images, for errors of meaning the two versions share, English words that stand for more than one source term (rule 22), departures from the glossary, citations, romanisation and leftover working text (rule 23). The coordinator merges their lines; the translator decides what is applied; each change is checked on the scan.
+7. **Note check**, after the page reading and again after any large change to the notes: readers with a batch of about 60 notes each read every translator's note against the full-resolution page and, for its facts, against a primary source or reference work, in a fixed order, A to F (`BRIEF-notes.md`): the source language quoted in the note, romanisation, the note's own translations, facts with a URL each, agreement with the sentence annotated and the term rules, and wording a published note should not carry (rule 27). Lines are OK, FIX (with OLD, NEW, WHY, SOURCE) or Q, written after each note. The attribution pass (3) checks names and dates as the notes are written; the note check reads every note against the page once the text has settled.
+
+Queries from any pass go to the translator, who closes a query file in one sitting and logs the decisions in `STATUS.md`; no query file is left open across a release.
 
 ## 8. Apparatus
 
@@ -122,7 +125,9 @@ Skill: `vt-apparatus`. Template: `templates/facts-sheet.md`.
 - **Translator's Preface** (so named, since the Contents also lists the author's own preface) written from a sourced fact sheet: every fact tied to a source and page, a list of disagreements between sources, a list of what could not be sourced (kept out of the preface). The translator sets scope and length.
 - **Translator's Note**, signed by the translator: status, method, conventions, debts, the English words still shared by two source terms (rule 22), and which passages were checked by witnesses, by whom, and which only by internal checks. It is the only place in the book that discusses the two versions; notes and appendices do not.
 - **Chronology** of the author, from the same fact sheet, citing a source where only one source gives a fact, with published English titles where a translation exists.
-- **Notes** are checked against primary sources and printed editions, read in page images; a note resolves its doubt or says plainly what is not known (rule 25).
+- **Notes** are checked against primary sources and printed editions, read in page images; a note resolves its doubt or says plainly what is not known (rule 25). Every note is read against the page in the note check (§7.7, rule 27).
+- **Scholarship not consulted.** Before publication, list the monographs on the source text and mark each consulted or not; the Translator's Note names those not consulted and says that the checks read only digitised material where that is so (rule 30).
+- **Images.** Record the source URL and caption of every image (portraits, covers, figures) when it is first used, with its rights and its provenance as separate entries in the third-party register. A sitter is identified by a captioned source that names the person; an image on a page about the person is a lead, not a source.
 - **The literal version** is not part of the book; it is published as a file alongside it (§9).
 - **Appendices**: notes on translation choices for other translators, with the witnesses' disagreements and how each was resolved; contents of the printing with real section pages; index of persons and works (built from the literal with the translator's notes excluded, pages checked by script); glossary (no rows for letters used as variables, such as 甲, 乙 for A, B, which the bench's counts would match everywhere). A concordance with the standard edition goes in the book only once it has been checked against that edition; until then it stays in the repository and the Translator's Preface gives the overall correspondence. Appendix files kept outside the masters are copies; edits go into the masters (rule 26).
 - **Figures**: found from the contact sheet, cropped at full resolution, a gentle contrast curve that keeps marks, listed in `figures/figures.csv`, with a caption and an English key in the text. Measure label positions for any English overlays when the figures are first cropped.
@@ -144,12 +149,14 @@ Skill: `vt-book`. Tool: [Vector Book](https://github.com/vector-humanities/vecto
 
 - **The book folder is the handover.** Vector Book reads the project in place: `book.toml` at the root names the front, body (`text/translation/*.md`) and back files, the glossary and the figures. The translation side writes `[book]`, `[sources]` and `[markers]`; the design side writes `[design]`, `[cover]`, `[back]` and `[frontispiece]`; the publisher (the series that takes the book) writes `[imprint]`, the imprint page with licence, third-party material, AI disclosure, ISBN and DOI. Vector Book never edits the text; it writes `book/` (the PDF and `BUILD.md`, committed) and `build/` (ignored).
 - **Text form.** At most one level-one heading per file, on the file that opens a chapter, with its attributes (`# Title {num="…" orig="…" run="…"}`), and a file without one continues the chapter before it; section breaks as a paragraph of `· · ·` or `* * *` alone; footnote labels unique across the book; `[p. N]` markers; figures as an image line and a `**Figure N.**` caption with `Key:` or `Labels:` before any key.
-- **Build early.** Build from the first merged chapter and after every merge (`vbook check <book> --report`), so that tables that cannot break, missing glyphs and lost notes appear while there is little text. `vbook sweep` checks every character against the font stack.
+- **Build early.** Build from the first merged chapter and after every merge (`vbook check <book> --report`), so that tables that cannot break, missing glyphs and lost notes appear while there is little text. `vbook sweep` checks every character against the font stack; run it again after any correction that brings in a new character, and add a fallback font for that character rather than a similar one (rule 28).
 - **Front matter.** Translator's Preface, Translator's Note and Chronology, numbered in roman, with the author's text from page 1 (Vector Book `book.main-matter`), so that changes to the front matter do not move the page numbers the text is cited by. An epigraph page is optional (`[epigraph]`).
 - **Design.** `vbook samples` sets the book in each template; the translator chooses, and the choice goes in `[design]` and in `STATUS.md`. Covers can follow the typography of the edition translated; do not reproduce a publisher's name the edition does not carry.
 - **Returns.** When the book side finds a fault it sends a return, `proof/return-NN.md`, in the format of Vector Book's `docs/handover.md` (Returns; blank in `templates/return.md`). Each item has a kind (MARKUP, TEXT, QUERY, SOURCES, LAYOUT, OTHER), a location (file and line, the source page, the PDF page) and the evidence, and may propose a change list. The translation side answers every item in the same file (FIXED, CHANGED-OTHERWISE, QUERY-TO-TRANSLATOR, DECLINED, NOTED): MARKUP and SOURCES items are applied; TEXT items are checked against the literal and the source first; QUERY and OTHER items go to the translator. Proposed change lists are applied straight from the return file with `vt_apply.py`, literal and translation together. Then the post-design check, `vbook check --report`, a commit, Status ANSWERED, and a message to the book side, which rebuilds and closes or reopens each item.
 - **Post-design check.** `tools/vt_bookcheck.py <book>` compares the typeset PDF with the translation's own text, independently of Vector Book: every word in order, every note, every heading, with each difference located by file and source page. It runs when the translator asks, before every return is marked ANSWERED, and before the book is signed off. Findings go to the book side as `proof/check-NN.md` (`--write`), in the return format, as LAYOUT items.
-- **Publication.** The literal version is published as a file, the Markdown with its page markers, alongside the translation in the repository and in the deposit (rule 21). It is not typeset; facing pages remain a later option.
+- **Version.** The book carries its own version number, set by the publisher in `[imprint] edition` and printed on the imprint page (Kuki: "Preliminary edition, version 1.1 (27 November 2026)"). Corrections raise the third figure; new apparatus or a revised section raises the second. The translation side tells the publisher when a change calls for a new version.
+- **Deposit.** Reserve the DOI on the draft record first, put it in `[imprint] doi`, rebuild and check the book, upload the PDF, compare the repository's checksum with the local file, then publish (rule 29). Decide beforehand what is deposited, since files cannot be changed after publication; metadata can. Zenodo has no translator role: enter the author as creator and the translator as contributor (Editor), and name the translator in the description and in the book's own citation line (`[imprint] cite`). Take every count quoted in the README or the description from the build of the deposited file.
+- **Publication.** The literal version is published as a file, the Markdown with its page markers, alongside the translation, in a public repository or on the research bench (rule 21); whether the deposit carries it too is decided before the deposit (rule 29). It is not typeset; facing pages remain a later option.
 - **Text gate.** Before a final handover, the translation checks pass and the translator signs off the text in `STATUS.md`.
 - **Book gate.** The book is final when `BUILD.md` reports no faults, the latest post-design check has no open findings, every return and check in `proof/` is CLOSED, and the translator signs off the book. The sign-off in `STATUS.md` records the date, the Vector Book commit from `BUILD.md` and the PDF, so that the signed-off book can be rebuilt exactly.
 
@@ -171,9 +178,11 @@ Skill: `vt-book`. Tool: [Vector Book](https://github.com/vector-humanities/vecto
 - [ ] Batch launched; boundary reports forwarded
 - [ ] Each part checked on return (pages, notes, banned words, terms) and read through
 - [ ] Terminology and attribution passes applied; concordance built
+- [ ] Page reading of both versions against the images; every note checked against the page (note check); query files closed
 - [ ] Witness checks recorded, one file per witness; Translator's Note states what was witnessed
-- [ ] Book built from the first chapter, rebuilt after each merge; glyph sweep clean
-- [ ] Fact sheet, Preface, Translator's Note, appendices, index, figures
+- [ ] Book built from the first chapter, rebuilt after each merge; glyph sweep clean, and again after any new character
+- [ ] Fact sheet, Preface, Translator's Note, appendices, index, figures; image sources and captions recorded; monographs not consulted named
 - [ ] Sample review by the translator; provenance and costs recorded
-- [ ] Literal version published as a file with the translation, in the repository and the deposit
+- [ ] Literal version published as a file with the translation (repository or bench)
+- [ ] Deposit: contents decided; DOI reserved, printed in the book, file checked by checksum, then published; counts in README and description from the deposited build
 - [ ] On the translator's sign-off: `corpus/texts/` removed, history included
