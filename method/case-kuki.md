@@ -21,7 +21,9 @@ The first vector translation. A summary of what was done, for comparison with la
 - A 238-page book, front matter in roman numerals, built with Vector Book: preliminary edition, version 1.1, deposited on Zenodo, [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692) (rule 29).
 
 ## Cost
-- Background agents used about 4.8 million tokens, about 3.9 million of them for translation. Work in the coordinating session was not counted. Later runs should record costs per stage (method §10).
+- Measured from the Claude Code session transcripts, 20 October to the end of 27 November, coordinating session and agents together. Translation (the translation session and its 104 subagents: translation, both versions, apparatus, book builds, checks against the page images, the note check): 1,826 million tokens through the models in 6,910 calls, 97.7% of them cache reads, 4.83 million of them output; $783 at Anthropic's API list prices with caching as it ran. Tooling (the research bench, Vector Book, the imprint and this repository, 15 subagents): 1,541 million tokens, $582. Together 3,367 million tokens, $1,365.
+- Tokens by stage of the translation: first translation (20 and 21 October) 598 million; revision, apparatus, book and other work (22 October to 8 November) 285 million; term checks against the page images (9 and 10 November) 425 million; 11 to 26 November 9 million; note check and book 1.1 (27 November) 509 million.
+- The work ran on a subscription shared with other work, so these prices are what the same calls would cost through the API, not what was paid. This replaces the figure of 4.8 million tokens in earlier versions, which did not count the coordinating session.
 
 ## November 2026
 - **Capitals for three pairs** (9 November): 根據 Ground and 理由 ground, 邂逅 Encounter and 遭遇 encounter, 樣相性 Modality and 樣相 modality; 217 edits on 66 pages, after agents had read every page image and matched each of these English words to its Japanese.
