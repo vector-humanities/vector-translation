@@ -17,7 +17,7 @@ The first vector translation. A summary of what was done, for comparison with la
 - Book: three design samples, one chosen; a 250-page book built with Pandoc and Typst.
 
 ## Output
-- Translation of 96,603 words (in the deposited build) with 481 translator's notes, and a literal version, sentence by sentence; both on the research bench (rule 21).
+- Translation of 96,603 words (in the deposited build) with 480 translator's notes, and a literal version, sentence by sentence; both on the research bench (rule 21).
 - A 238-page book, front matter in roman numerals, built with Vector Book: preliminary edition, version 1.1, deposited on Zenodo, [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692) (rule 29).
 
 ## Cost

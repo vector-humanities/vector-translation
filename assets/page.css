@@ -1,0 +1,80 @@
+/* Vector Translation: what this page adds to the Vector Humanities stylesheet. */
+
+[lang="ja"] { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; font-style: normal; }
+code, .kits dt { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88em; }
+section[id], article[id] { scroll-margin-top: 16px; }
+
+/* header: the source page and the same passage in the book */
+.hero.vt { min-height: 0; background: #1d2770; }
+.hero.vt::after { display: none; }
+.hero.vt .hero-body { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding-top: 36px; padding-bottom: 56px; }
+.hero.vt .hero-story { padding: 0; }
+.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.pages figure { margin: 0; }
+.pages img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 1320; object-fit: cover; background: #fff; }
+.pages figcaption { color: rgba(255, 255, 255, .85); }
+
+.intro { margin-top: 20px; }
+.open { max-width: 760px; margin: 18px 0 4px; }
+.decides { color: var(--grey); font: 500 14.5px/1.45 var(--sans) !important; }
+
+/* the eight stages, in order */
+.stages { list-style: none; counter-reset: stage; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 1px solid var(--rule); }
+.stages li { counter-increment: stage; position: relative; padding: 18px 0 16px 44px; border-bottom: 1px solid var(--rule); }
+.stages li::before { content: counter(stage); position: absolute; left: 0; top: 14px; font: 400 30px/1 var(--head); color: var(--ink); }
+.stages h3, .rules h3, .item h3, .kits h3 { font: 400 22px/1.2 var(--head); color: var(--ink); margin: 0 0 6px; }
+.stages p { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+
+/* the translations, as catalogue entries */
+.entry { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: start; padding: 24px 0 30px; border-bottom: 1px solid var(--rule); }
+.entry figure { margin: 0; }
+.entry figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.entry h3 { font: 400 36px/1.06 var(--head); color: var(--ink); margin: 0 0 8px; }
+.entry .orig { font: 500 14.5px/1.5 var(--sans); color: var(--grey); margin: 0 0 12px; }
+.entry p { margin: 0 0 16px; max-width: 800px; }
+.biblio, .record { display: grid; margin: 0; }
+.biblio { grid-template-columns: 5.5rem 1fr; gap: 6px 18px; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 16px; line-height: 1.5; }
+.biblio dt, .record dt { font: 700 14px/1.7 var(--sans); color: var(--ink); }
+.biblio dd, .record dd { margin: 0; overflow-wrap: anywhere; }
+
+/* the changes: a heading at the side, the record beside it */
+.item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; padding: 22px 0 18px; border-top: 1px solid var(--rule); }
+.open + .item { margin-top: 20px; }
+.item > div > p { max-width: 800px; margin: 0 0 14px; }
+.record { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 8px 18px; max-width: 800px; margin: 0 0 16px; font-size: 16px; line-height: 1.5; }
+.shot { margin: 6px 0 16px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+.bench { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; padding-top: 18px; align-items: start; }
+.bench p { margin: 0 0 16px; }
+.bench-shots { display: grid; gap: 8px; }
+
+.rules { list-style: none; margin: 18px 0 0; padding: 0; columns: 3; column-gap: 40px; column-rule: 1px solid var(--rule); }
+.rules li { break-inside: avoid; padding: 0 0 18px; }
+.rules h3 { font-size: 20px; margin-bottom: 4px; }
+.rules p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+
+.kits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 18px; }
+.kits p { margin: 0 0 12px; }
+.kits dl { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.kits dt { color: var(--ink); overflow-wrap: anywhere; }
+.kits dd { margin: 0 0 10px; }
+
+@media (max-width: 1000px) {
+  .hero.vt .hero-body { grid-template-columns: 1fr; gap: 32px; }
+  .pages { max-width: 560px; }
+  .item { grid-template-columns: 1fr; gap: 4px; }
+  .bench { grid-template-columns: 1fr; gap: 20px; }
+  .rules { columns: 2; }
+  .kits { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 720px) {
+  .stages, .pair { grid-template-columns: 1fr; }
+  .rules { columns: 1; }
+  .entry { grid-template-columns: 1fr; gap: 16px; }
+  .entry figure { max-width: 160px; }
+  .entry h3 { font-size: 30px; }
+  .biblio, .record { grid-template-columns: 1fr; gap: 0; }
+  .biblio dd, .record dd { margin-bottom: 10px; }
+}

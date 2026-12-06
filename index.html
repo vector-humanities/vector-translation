@@ -5,141 +5,268 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vector Translation</title>
   <meta name="description" content="Vector translation: a method for translating books from page images with parallel AI agents under a translator's direction, with a toolkit of skills, briefs and checks. A Vector Humanities method.">
-  <meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c0e1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Vector Translation">
   <meta property="og:description" content="A method for translating books from page images with parallel AI agents under a translator's direction.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vector-humanities.github.io/vector-translation/">
-  <meta property="og:image" content="https://vector-humanities.github.io/vector-translation/brand/social-card-1200x630.png">
+  <meta property="og:image" content="https://vector-humanities.github.io/assets/og-card.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
-
   <script>
     (function () {
       var s = null;
-      try { s = localStorage.getItem('vt-theme'); } catch (e) {}
+      try { s = localStorage.getItem('vh-theme'); } catch (e) {}
       if (s === 'dark' || s === 'light') document.documentElement.setAttribute('data-theme', s);
     })();
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap&text=%E5%81%B6%E7%84%B6%E6%80%A7%E3%81%AE%E5%95%8F%E9%A1%8C%E4%B9%9D%E9%AC%BC%E5%91%A8%E9%80%A0%E5%AD%98%E5%9C%A8%E6%9C%89%E5%80%9F%E3%80%94%E3%80%95">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Familjen+Grotesk:wght@500;600;700&display=swap">
+  <!-- the Vector Humanities stylesheet, shared with the main site; assets/page.css holds what only this page needs -->
+  <link rel="stylesheet" href="https://vector-humanities.github.io/assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/page.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Vector Translation home">
-      <svg class="brand-mark mk" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M4.00,43.63 L33.03,13.18" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M63.35,37.68 L33.03,13.18" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M4.00,43.63 L33.03,70.20" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M33.03,13.18 L24.38,28.62" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M63.35,37.68 L33.03,70.20" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M4.00,43.63 L24.38,28.62" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M63.35,37.68 L24.38,28.62" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M33.03,70.20 L24.38,28.62" class="s" stroke-width="2.78" stroke-linecap="round"/><path d="M33.03,13.18 L58.55,26.17" class="a" stroke-width="3.89" stroke-linecap="round"/><path d="M65.68,29.80 L60.54,22.25 L56.55,30.09 Z"  class="a" stroke-width="2.33" stroke-linejoin="round"/><path d="M36.65,60.25 L65.68,29.80" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M96.00,54.30 L65.68,29.80" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M36.65,60.25 L65.68,86.82" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M65.68,29.80 L57.02,45.24" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M96.00,54.30 L65.68,86.82" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M36.65,60.25 L57.02,45.24" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M96.00,54.30 L57.02,45.24" class="b" stroke-width="4.72" stroke-linecap="round"/><path d="M65.68,86.82 L57.02,45.24" class="b" stroke-width="4.72" stroke-linecap="round"/></svg>
-      <span>Vector Translation</span>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="hero vt">
+  <div class="hero-top wrap">
+    <a class="logo-box" href="https://vector-humanities.github.io/" aria-label="Vector Humanities, home">
+      <svg xmlns="http://www.w3.org/2000/svg" class="vh mark" viewBox="0 0 100 100" aria-hidden="true" style="--ink:#ffffff;--grey:rgba(255,255,255,.72);--frame:rgba(255,255,255,.42)"><style>.vh{--ink:#121212;--grey:#8c8c8c;--frame:#c2c2c2;--ver:#e8452a}@media (prefers-color-scheme:dark){.vh{--ink:#f2f1ec;--grey:#8f8f8a;--frame:#55554f;--ver:#ff7a5c}}:root[data-theme="dark"] .vh{--ink:#f2f1ec;--grey:#8f8f8a;--frame:#55554f;--ver:#ff7a5c}</style><line x1="50" y1="59" x2="50" y2="5" style="stroke:var(--frame)" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="1.6 2.2"/><line x1="50" y1="59" x2="7" y2="77" style="stroke:var(--frame)" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="1.6 2.2"/><line x1="50" y1="59" x2="93" y2="77" style="stroke:var(--frame)" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="1.6 2.2"/><line x1="7" y1="23" x2="50" y2="5" style="stroke:var(--frame)" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="1.6 2.2"/><line x1="50" y1="5" x2="93" y2="23" style="stroke:var(--frame)" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="1.6 2.2"/><line x1="50" y1="41" x2="19.68" y2="22.73" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round"/><polyline points="22.26,23.05 19.68,22.73 21.16,24.87" fill="none" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="41" x2="28.55" y2="19.02" style="stroke:var(--grey)" stroke-width="0.7" stroke-linecap="round"/><line x1="50" y1="41" x2="37.43" y2="15.3" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round"/><polyline points="39.42,16.97 37.43,15.3 37.52,17.9" fill="none" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="41" x2="46.3" y2="11.59" style="stroke:var(--grey)" stroke-width="0.7" stroke-linecap="round"/><line x1="50" y1="41" x2="53.7" y2="11.59" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round"/><polyline points="54.45,14.08 53.7,11.59 52.35,13.81" fill="none" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="41" x2="62.57" y2="15.3" style="stroke:var(--grey)" stroke-width="0.7" stroke-linecap="round"/><line x1="50" y1="41" x2="71.45" y2="19.02" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round"/><polyline points="70.55,21.46 71.45,19.02 69.03,19.98" fill="none" style="stroke:var(--grey)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="41" x2="80.32" y2="22.73" style="stroke:var(--grey)" stroke-width="0.7" stroke-linecap="round"/><line x1="50" y1="95" x2="7" y2="77" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="50" y1="95" x2="93" y2="77" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="77" x2="7" y2="23" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="93" y1="77" x2="93" y2="23" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="50" y1="41" x2="7" y2="23" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="50" y1="41" x2="93" y2="23" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/><line x1="50" y1="95" x2="50" y2="41" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M333 -15 73 631Q30 740 -24 740H-27V750H293V740H289Q243 740 228.0 712.5Q213 685 233 636L411 186L594 636Q612 681 589.5 709.5Q567 738 513 740V750H708V740Q689 739 669.5 722.0Q650 705 633.5 680.5Q617 656 607 631L343 -15Z" transform="matrix(0.05,0.02,0,-0.05,11.74,72.24)" style="fill:var(--ink)"/><path d="M0 0V10H4Q40 10 62.0 32.0Q84 54 84 90V660Q84 696 62.0 718.0Q40 740 4 740H0V750H320V740H318Q282 740 260.0 718.0Q238 696 238 660V428H568V660Q568 696 546.0 718.0Q524 740 488 740H485V750H805V740H802Q766 740 744.0 718.0Q722 696 722 660V90Q722 54 744.0 32.0Q766 10 802 10H805V0H485V10H488Q524 10 546.0 32.0Q568 54 568 90V414H238V90Q238 54 260.0 32.0Q282 10 318 10H320V0Z" transform="matrix(0.04,-0.02,0,-0.05,54.3,87.26)" style="fill:var(--ink)"/></svg>
+      <span>Vector<br>Humanities</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a class="hide-sm" href="#method">Method</a>
-      <a class="hide-sm" href="#rules">Rules</a>
-      <a class="hide-sm" href="#toolkit">Toolkit</a>
-      <a class="hide-sm" href="#bench">Bench</a>
-      <a class="hide-sm" href="#changes">Changes</a>
-      <a class="up" href="https://vector-humanities.github.io/" title="Vector Humanities">VH&nbsp;&#8599;</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
+    <nav class="nav-boxes" aria-label="Contents">
+      <div class="box">
+        <a href="#method">Method</a>
+        <a href="#translations">Translations</a>
+        <a href="#changes">Changes</a>
+      </div>
+      <div class="box">
+        <a href="#bench">Bench</a>
+        <a href="#rules">Rules</a>
+        <a href="#toolkit">Toolkit</a>
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+      </div>
     </nav>
+  </div>
+  <div class="hero-body wrap">
+    <div class="hero-story">
+      <h1 class="hero-head">Vector Translation</h1>
+      <p class="standfirst">A method for translating books from page images with parallel AI agents under a translator's direction, set out as a procedure with skills, briefs and checking scripts.</p>
+      <a class="cta" href="https://github.com/vector-humanities/vector-translation/blob/main/method/method.md">Read the method <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="pages">
+      <figure><img src="assets/kuki-1948-p148.jpg" alt="Page 148 of the 1948 printing of Kuki's book, in vertical Japanese" width="850" height="1247"><figcaption>Kuki, p. 148 (1948 printing). National Diet Library, Japan</figcaption></figure>
+      <figure><img src="assets/kuki-book-p148.jpg" alt="Page 78 of the English book, with the source page numbers 148 and 149 in the margin and a translator's note at the foot" width="922" height="1382"><figcaption>The same passage in the book, p. 78</figcaption></figure>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">A Vector Humanities method · University of Sussex</p>
-        <h1>Vector<br><em>Translation</em></h1>
-        <p class="lede">A method for translating books from page images with parallel AI agents under a translator's direction, set out as a procedure with skills, briefs and checking scripts.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/vector-humanities/vector-translation/blob/main/method/method.md">Read the method</a>
-          <a class="btn" href="#toolkit">Toolkit</a>
+  <section id="method" class="wrap" aria-labelledby="method-head">
+    <div class="section-bar"><h2 id="method-head">The method</h2></div>
+    <div class="columns intro">
+      <p>Agents work through the page images of a book in parallel, each on a range bounded by the author's headings, under a shared brief that fixes the glossary, the register and the conventions. Each passage is drafted twice, first as a literal translation, sentence by sentence, and then as the translation, in continuous English prose. Both are published.</p>
+      <p>Each version is checked against the other and against the page images. One coordinating agent merges the parts and applies corrections. Every other agent returns its corrections as a change list and does not write to the master files.</p>
+      <p>The translator writes the brief, settles the terms and conventions, reads samples against the source and signs off. These decisions are dated and logged with the translation.</p>
+      <p>The method borrows a comparison from software reverse engineering, where coding agents now drive decompilers to take a compiled program apart and rebuild source code that behaves like it, tested against the original. The literal version corresponds to the disassembly listing, and the translation to the reconstructed source. Parts are named in the brief and the glossary before anything is rebuilt, the translation corpus is used like a signature library, and the checks take the place of tests.</p>
+      <p>A reconstruction judged only by whether it runs can drift towards the usual code of its kind, and a translation judged only by how well it reads can drift towards default English. For this reason the literal version is published with the translation, and most weight is given to checks made from outside the agents, by readers of the source language and from earlier translations.</p>
+    </div>
+    <ol class="stages">
+        <li><h3>Source survey</h3><p>Edition, printing and rights; page images at full resolution; the mapping from image to printed page; every page seen at contact-sheet size; existing translations, and scholarship that quotes the text.</p></li>
+        <li><h3>Translation corpus</h3><p>Existing translations of the work, of the author's other works and of the circle that shares its vocabulary, recorded as term tables, a style note and scholarly finds. The glossary, the translation decisions and the notes refer to it.</p><p class="decides">The translator decides the sources.</p></li>
+        <li><h3>Pilot and conventions</h3><p>The coordinator translates an opening section closely. The register is approved on a sample page, core terms are fixed against the corpus, and footnotes, brackets, citation form and verse are decided once.</p><p class="decides">The translator decides register, terms and conventions.</p></li>
+        <li><h3>Brief and batches</h3><p>Each batch has a shared brief. Parts are about ten spreads long and bounded by headings. Six to eight agents work at a time, each writing the literal version, then the translation, then notes for the editor.</p></li>
+        <li><h3>Merge and integrity checks</h3><p>The coordinator backs up the files, merges the parts in order and runs scripted checks: page markers continuous, every note defined once, banned words absent, competing renderings of each term counted.</p></li>
+        <li><h3>Checking passes</h3><p>Terminology; the translation against the literal; passages quoted in published translations and scholarship; attributions; a concordance with the standard edition; both versions against the page images; and every translator's note against the page and its sources. Each pass returns a change list. Each change records whether it came from a check the agents ran or from a witness, such as a reader with the source, an earlier translation or the translator's sample review.</p><p class="decides">The translator decides disputed readings and queries.</p></li>
+        <li><h3>Apparatus</h3><p>A preface written from a sourced fact sheet; the Translator's Note; notes on translation choices; contents of the printing; concordance; index of persons and works; glossary; figures.</p><p class="decides">The translator decides contents and scope.</p></li>
+        <li><h3>Book</h3><p>The text passes to <a href="https://github.com/vector-humanities/vector-book">Vector Book</a> through a <code>book.toml</code> manifest, and is typeset from the first merged chapter on. Faults come back as numbered returns and are answered item by item. A last check reads the typeset book against the translation, word by word. The text and the book are signed off separately, and the book is deposited with its DOI printed in it.</p><p class="decides">The translator decides design, sign-off and what is deposited.</p></li>
+    </ol>
+    <p class="more">The full procedure is in <a href="https://github.com/vector-humanities/vector-translation/blob/main/method/method.md">method.md</a>.</p>
+  </section>
+
+  <section id="translations" class="wrap" aria-labelledby="translations-head">
+    <div class="section-bar"><h2 id="translations-head">Translations</h2></div>
+    <article class="entry" id="kuki">
+      <figure><img src="assets/kuki-cover.jpg" alt="Cover: The Problem of Contingency, Kuki Shūzō" width="480" height="720" loading="lazy"></figure>
+      <div>
+        <h3>The Problem of Contingency</h3>
+        <p class="orig">Kuki Shūzō, <span lang="ja">偶然性の問題</span> (Tokyo: Iwanami Shoten, 1935). Vector translated by David M. Berry</p>
+        <p>Kuki's study of contingency in its categorical, hypothetical and disjunctive forms had not been published in English in full. The translation was drafted on 20 and 21 October 2026 from the National Diet Library's page images of the 1948 printing, which are in the public domain. In November both versions were read in full against the page images, and every note against the page and its sources. The translation has still to be checked against the <i>Kuki Shūzō zenshū</i> and Omodaka Hisayuki's French translation (1966).</p>
+        <dl class="biblio">
+          <dt>Edition</dt><dd>Preliminary edition, version 1.1, <a href="https://doi.org/10.5281/zenodo.24631692">doi:10.5281/zenodo.24631692</a></dd>
+          <dt>Extent</dt><dd>331 pages of the 1948 printing; 96,603 words in the translation; 480 translator's notes; 22 figures; a book of 238 pages</dd>
+          <dt>Cost</dt><dd>The translation took 1,826 million tokens to 27 November (97.7% of them cache reads), $783 at Anthropic's API list prices. The tools built around it took 1,541 million, $582. The work ran on a subscription, so these are not the sums paid.</dd>
+          <dt>Read</dt><dd><a href="https://vector-humanities.github.io/kuki-bench/">Both versions and the book, on the research bench</a></dd>
+        </dl>
+      </div>
+    </article>
+    <article class="entry" id="next">
+      <figure><img src="assets/rang-cover.jpg" alt="Cover, in proof: Historical Psychology of Carnival, Florens Christian Rang" width="480" height="720" loading="lazy"><figcaption>In proof</figcaption></figure>
+      <div>
+        <h3>Historical Psychology of Carnival</h3>
+        <p class="orig">Florens Christian Rang, <i lang="de">Historische Psychologie des Karnevals</i>, with <i>Faith, Love and Industriousness: A Letter to Walther Rathenau</i>, from <i lang="de">Die Kreatur</i> 2 (1927/28)</p>
+        <p>The second vector translation, and the first from German. Rang left both texts unpublished at his death in 1924. The essay, on carnival and its laughter of scorn, comes from a lecture of 1909; the letter, of 1914, answers Walther Rathenau's critique of mechanisation. No English translation of either has been found. Rang was a close interlocutor of Walter Benjamin in the years of the <i>Trauerspiel</i> book.</p>
+        <dl class="biblio">
+          <dt>State</dt><dd>Pilot. The first section is drafted and typeset, and is with the translator together with the core terms and the conventions.</dd>
+          <dt>Extent</dt><dd>70 printed pages, about 25,000 words</dd>
+          <dt>Corpus</dt><dd>38 sources read by ten agents before the pilot, with 1,620 renderings of Rang's terms tabled by page</dd>
+          <dt>Source</dt><dd><a href="https://archive.org/details/die-kreatur_1927-1928_2"><i>Die Kreatur</i> 2 at the Internet Archive</a>, in the public domain; <a href="https://github.com/vector-humanities/vector-translation/blob/main/method/languages/german.md">notes for German sources</a></dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section id="changes" class="wrap" aria-labelledby="changes-head">
+    <div class="section-bar"><h2 id="changes-head">Changes to the Kuki translation</h2></div>
+    <p class="open">Most of the changes the checks made were small, such as a hedge, a connective, an emphasis mark or a capital. Each is kept in a change list with its page and the reason. Page numbers are those of the 1948 printing.</p>
+
+    <div class="item">
+      <h3>The read-through</h3>
+      <div>
+        <p>Agents compared the translation with the literal, range by range, and went to the page images where the two disagreed. They made 116 fixes: 39 to things the translation had added, 58 to things it had changed and 19 to things it had dropped. A separate pass on the verse made 55 more.</p>
+        <dl class="record">
+          <dt>p. 3</dt><dd>"Some will think that quantum theory takes contingency as its problem" became "Some may think …". Kuki hedges: <span lang="ja">考へる者があるかも知れない</span>.</dd>
+          <dt>p. 22</dt><dd>"To express necessity we must choose the generic judgement (Lotze …)" became "one must choose the generic judgement (Lotze …). That is what Lotze says." Kuki is reporting the view (<span lang="ja">といふのである</span>) and goes on to reject it. With "we" it read as his own.</dd>
+          <dt>p. 33</dt><dd>Italics render Kuki's emphasis dots (<span lang="ja">圏点</span>). They were removed from <i>law</i> and <i>exception</i> in one sentence, where the page has no dots on <span lang="ja">法則</span> or <span lang="ja">例外</span>, and restored on <i>law</i> in the next, where it has.</dd>
+          <dt>p. 38</dt><dd>For the blind, a dream "is something heard more than seen" became "is not something seen but something heard" (<span lang="ja">見るものではなくて聞くもの</span>). "More than" had softened the claim.</dd>
+          <dt>p. 292</dt><dd>"So that as the necessary-contingent it is at once pushed away" became "and which, as the necessary-contingent, is at once pushed away". Kuki gives two coordinate predicates, and "so that" had made the second a result of the first.</dd>
+          <dt>p. 316</dt><dd>"Consequently" was removed from "The first quadrant (I) and the third quadrant (III) are consequently the field". The Japanese has no inference marker.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="item">
+      <h3>Existence and being</h3>
+      <div>
+        <p>For two chapters <span lang="ja">存在</span> and <span lang="ja">有</span> were both rendered "being", the default of English philosophical prose. A specialist's draft of the Introduction, made outside the run, separated them, and <span lang="ja">存在</span> became existence, <span lang="ja">有</span> being and <span lang="ja">無</span> nothingness. A terminology pass applied the decision in 67 entries across both versions. At p. 80 Cournot's <i lang="fr">hasard par néant de causalité</i>, which Kuki writes <span lang="ja">因果性の非存在による偶然</span>, went from "the non-being of causality" to "the non-existence of causality". <span lang="ja">實在理由</span> (<i lang="la">ratio essendi</i>) had been "ground of being", which would now have pointed to <span lang="ja">有</span>, and became "ground of reality".</p>
+        <figure class="shot"><img src="assets/shots/kuki-bench-changes.jpg" alt="The bench's Changes view listing terminology-pass entries in which being became existence, each with the Japanese" width="1600" height="656" loading="lazy"><figcaption>Entries from the terminology pass, on the Kuki bench.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="item">
+      <h3>Ground, encounter, modality</h3>
+      <div>
+        <p>The bench's glossary flagged three English words that each rendered two of Kuki's terms: "ground" (<span lang="ja">根據</span>, <span lang="ja">理由</span>), "encounter" (<span lang="ja">邂逅</span>, <span lang="ja">遭遇</span>) and "modality" (<span lang="ja">樣相</span>, <span lang="ja">樣相性</span>). Agents then read every page image and matched each of these words, in both versions, to its Japanese. On the printed pages <span lang="ja">根據</span> occurs 22 times, <span lang="ja">理由</span> 162, <span lang="ja">邂逅</span> 47, <span lang="ja">遭遇</span> 16, <span lang="ja">樣相</span> 44 and <span lang="ja">樣相性</span> 48.</p>
+        <p>On 9 November 2026 the translator decided to keep each pair apart with a capital, which marks the term Kuki uses for his own metaphysical determination: Ground for <span lang="ja">根據</span>, Encounter for <span lang="ja">邂逅</span> and Modality for <span lang="ja">樣相性</span>. Verbs stay in lower case with the Japanese given. Headings in Kuki's text were put into sentence case, and sentences that would have opened with a lower-case term were rewritten. Where Kuki sets two of the words side by side the Japanese stays with the English, as at p. 148: "encounter or Encounter, as <i>sōgū</i> (<span lang="ja">遭遇</span>) or <i>kaikō</i> (<span lang="ja">邂逅</span>)".</p>
+        <p>The translator considered "foundation" or "basis" for <span lang="ja">根據</span>, but "basis" already renders <span lang="ja">基礎</span>, and Hegel's <i lang="de">Grund</i> at p. 324 would no longer read as Hegel. "Reason" for <span lang="ja">理由</span> was taken by <span lang="ja">理性</span>, <i lang="de">Vernunft</i>, and italics already render Kuki's emphasis dots.</p>
+        <div class="pair">
+          <figure class="shot"><img src="assets/shots/kuki-bench-glossary.jpg" alt="The bench's Glossary on 9 November, filtered for ground: Ground and ground both flagged, with the same counts per section" width="1600" height="533" loading="lazy"><figcaption>9 November. The bench ignored case, so Ground and ground were flagged and counted together.</figcaption></figure>
+          <figure class="shot"><img src="assets/shots/kuki-bench-glossary-case.jpg" alt="The bench's Glossary on 27 November, filtered for ground: Ground and ground unflagged, with separate counts per section" width="1600" height="644" loading="lazy"><figcaption>27 November. The bench counts by case, and neither word is flagged.</figcaption></figure>
         </div>
       </div>
-      <div class="hero-mark">
-        <svg id="hero-mark" class="mk" viewBox="0 0 100 100" role="img" aria-label="Two wireframe octahedra, the second displaced from the first, joined by an arrow"></svg>
+    </div>
+
+    <div class="item">
+      <h3>The page reading</h3>
+      <div>
+        <p>On 10 November ten agents, each with a block of pages, read both versions against the 1948 images. They reported 28 errors of meaning, 31 queries, 180 places where one English word stood for two terms and 101 departures from the glossary. From these the translator approved 86 edits on 26 pages.</p>
+        <dl class="record">
+          <dt>p. 6</dt><dd>"It takes on the form of self-identity" became "it takes on the form of self-preservation or self-identity". Both versions had dropped the words.</dd>
+          <dt>p. 47</dt><dd>A page reference given as 138 is 136 in Kuki's print.</dd>
+          <dt>p. 68</dt><dd><span lang="ja">目的々</span>, rendered "purpose", became "teleological".</dd>
+          <dt>pp. 81, 125</dt><dd>"In order to" became "only in order to", and "too" became "originally". The literal had the same wording, so the read-through had passed both.</dd>
+        </dl>
+        <p>Of four readings left doubtful on crops about 1,000 pixels wide, three were settled on the full-resolution page. At p. 151 two of Kuki's digrams had been printed reversed, because their Unicode characters had been chosen by name, and Unicode draws "lesser yang" and "lesser yin" the other way up from his figures.</p>
       </div>
     </div>
-  </div>
 
-  <section id="method">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">01 · Method</p>
-        <h2>The method</h2>
+    <div class="item">
+      <h3>Other shared words</h3>
+      <div>
+        <p>The translator then gave the other shared terms their own English: <span lang="ja">基礎づける</span> found and <span lang="ja">基く</span> rest on; <span lang="ja">契機</span> moment and <span lang="ja">瞬間</span> instant; <span lang="ja">規定</span> determination, <span lang="ja">限定</span> delimitation and <span lang="ja">決定</span> decision; free-standing <span lang="ja">偶然</span> the contingent and <span lang="ja">現實</span> the actual, beside contingency and actuality for the <span lang="ja">-性</span> forms. Twelve agents proposed 503 edits, and 451 were applied on 157 pages. Another 71 set <span lang="ja">必然</span>, <span lang="ja">可能</span> and <span lang="ja">不可能</span> (the necessary, the possible, the impossible) apart from <span lang="ja">必然性</span>, <span lang="ja">可能性</span> and <span lang="ja">不可能性</span> (necessity, possibility, impossibility).</p>
+        <p>"Decide" for <span lang="ja">決定</span> worked where Kuki means a choice but failed where he means a cause, and the 30 edits proposed for those places were dropped. "Determination" still renders both <span lang="ja">規定</span> and causal <span lang="ja">決定</span>. The Translator's Note lists it with the other words that remain shared.</p>
+        <figure class="shot"><img src="assets/shots/kuki-bench-glossary-determ.jpg" alt="The bench's Glossary filtered for determin: determination flagged for both 規定 and 決定" width="1600" height="611" loading="lazy"><figcaption>Determination, flagged in the bench's glossary for both terms.</figcaption></figure>
       </div>
-      <div class="prose indent reveal">
-        <p>Agents work through the page images of a book in parallel, each on a range bounded by the author's headings, under a shared brief that fixes the glossary, the register and the conventions. Each passage is drafted twice: a literal translation, sentence by sentence, published with the translation, and the translation itself, in continuous English prose.</p>
-        <p>Each version is checked against the other and against the page images. One coordinating agent merges the parts and applies corrections; every other agent returns its corrections as a change list and does not write to the master files.</p>
-        <p>The translator writes the brief, settles the terms and conventions, reads samples against the source and signs off. These decisions are dated and logged with the translation.</p>
-        <h3>Disassembly and reassembly</h3>
-        <p>Vector translation borrows a working comparison from software reverse engineering, in which coding agents now drive decompilers to take a compiled program apart and to rebuild source code that behaves like it (which is then tested against the original). A vector translation, in a similar way, takes a text apart and reassembles it in another language. The literal version is the equivalent of the disassembly listing: close to the source, sentence by sentence, and kept. The translation is the reconstructed source. The brief and the glossary name the parts before anything is rebuilt, the translation corpus serves as a signature library of renderings already attested, and the checks take the place of tests. But the comparison only goes so far. A reconstruction judged only by whether it runs tends to drift towards the usual code of its kind; a translation judged only by how well it reads in English tends, in the same way, to drift towards default English. It is for this reason that the literal version is published with the translation, and that the checks that weigh most are made from outside the agents, by readers of the source language, by earlier translators and by independent second drafts.</p>
-      </div>
-      <ol class="stages indent reveal">
-        <li><b>Source survey</b><span>Edition, printing and rights; page images at full resolution; the mapping from image to printed page; every page seen at contact-sheet size; existing translations and scholarship that quotes the text.</span></li>
-        <li><b>Translation corpus</b><span>Existing translations of the work, of the author's other works and of the circle that shares its vocabulary, recorded as term tables, a style note and scholarly finds: attested alternatives for the glossary, and the reference for translation decisions and notes.</span><em class="decides">Translator decides: sources</em></li>
-        <li><b>Pilot and conventions</b><span>The coordinator translates an opening section closely. The register is approved on a sample page, core terms are fixed against the corpus, and footnotes, brackets, citation form and verse are decided once.</span><em class="decides">Translator decides: register, terms, conventions</em></li>
-        <li><b>Brief and batches</b><span>A shared brief for each batch; parts of about ten spreads bounded by headings; six to eight agents at a time, each writing the literal version, then the translation, then notes for the editor.</span></li>
-        <li><b>Merge and integrity checks</b><span>The coordinator merges the parts in order and runs scripted checks: page markers continuous, every note defined once, banned words absent, competing renderings of each term counted. Backups before every merge.</span></li>
-        <li><b>Checking passes</b><span>Terminology; translation against literal; comparison with passages quoted in published translations and scholarship; attributions; a concordance with the standard edition; then a reading of both versions against the page images; last, every translator's note read against the page and its sources. Each pass returns a change list, and each change records its origin: an internal check the agents ran, or a witness (a reader with the source, an earlier translation, the translator's sample review).</span><em class="decides">Translator decides: disputed readings, queries</em></li>
-        <li><b>Apparatus</b><span>A preface written from a sourced fact sheet; the Translator's Note; notes on translation choices; contents of the printing; concordance; index of persons and works; glossary; figures.</span><em class="decides">Translator decides: contents and scope</em></li>
-        <li><b>Book</b><span>Handover to <a href="https://github.com/vector-humanities/vector-book">Vector Book</a> through a <code>book.toml</code> manifest: a typeset build from the first merged chapter on, design samples, a sweep for missing glyphs, covers. The book side sends faults back as numbered returns, answered item by item; a post-design check reads the typeset book against the translation, word by word; the text and the book are signed off separately. The book carries its own version number, and is deposited with its DOI printed in it.</span><em class="decides">Translator decides: design, sign-off, what is deposited</em></li>
-      </ol>
-      <p class="src-link indent"><a href="https://github.com/vector-humanities/vector-translation/blob/main/method/method.md">method/method.md</a></p>
     </div>
-  </section>
 
-  <section id="rules">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">02 · Rules</p>
-        <h2>Rules from practice</h2>
+    <div class="item">
+      <h3>The notes</h3>
+      <div>
+        <p>On 27 November eight agents took the 481 translator's notes, about 60 each, and read every note against the full-resolution page and, for its facts, against a primary source or reference work. They found 427 correct, proposed 47 fixes and raised 11 queries. Of the fixes, 24 were to transcriptions, 11 to facts, 9 to disagreements with the sentence or the term rules, and 3 to working text left in a note; 45 were applied. The text after this check is the book's version 1.1.</p>
+        <dl class="record">
+          <dt>p. 30</dt><dd><span lang="ja">肌</span> in a quotation from the <i>Liezi</i> is <span lang="ja">𩨒</span> on the page. No font in the book had it, so a font was added for that character.</dd>
+          <dt>p. 70</dt><dd>Aristotle's <i>Metaphysics</i> Λ had been read as Δ at low resolution.</dd>
+          <dt>Nine notes</dt><dd>Classical Chinese had been copied with the commas of a modern edition where the 1948 page has only reading marks, or the reverse. Quotations are now copied from the page.</dd>
+          <dt>A fact</dt><dd>A note called Nishida and Kuki colleagues at Kyoto. Nishida retired in 1928 and Kuki joined in 1929.</dd>
+          <dt>A term</dt><dd>One note explained <span lang="ja">者</span> in <span lang="ja">必然－偶然者</span> as "entity", while another note and the text had "the necessary-contingent". The translator fixed "the necessary-contingent" throughout.</dd>
+        </dl>
       </div>
-      <ol class="rules reveal">
-        <li><b>Translate from the images</b><span>OCR of the pre-war vertical Japanese read <span class="jp-inline">偶然</span> as <span class="jp-inline">借然</span>. It served only for searching.</span></li>
-        <li><b>Survey every page first</b><span>The printed contents gave wrong section pages throughout and left out the author's own preface, which turned up at the book-design stage.</span></li>
-        <li><b>Fix core terms before the pilot</b><span><span class="jp-inline">存在</span> and <span class="jp-inline">有</span> were both rendered "being", the default of the English corpus, for two chapters until an existing draft separated existence from being. The change needed a pass over the whole book.</span></li>
-        <li><b>Build a translation corpus first</b><span>On the first run, existing translations came to hand one at a time, and each changed the translation after it was drafted. For Rang, 38 sources were read before the pilot and every rendering of the author's terms tabled with its page.</span></li>
-        <li><b>The translation adds nothing absent from the literal</b><span>The read-through found 116 faults, mostly added inference words, dropped hedges and moved emphasis. It now runs on each part as it returns.</span></li>
-        <li><b>Never drop the literal version</b><span>It was dropped for one chapter and had to be restarted. Every later correction to the translation was found through it.</span></li>
-        <li><b>Keep witness checks apart</b><span>No check the agents ran on their own output found the existence and being drift. Change lists now record whether each change came from an internal check or from a witness, and the Translator's Note says which passages a witness has seen.</span></li>
-        <li><b>Mark every addition</b><span>Translator's notes are footnotes beginning "Tr."; insertions into the author's sentences go in brackets <span class="jp-inline">〔 〕</span>.</span></li>
-        <li><b>Check attributions as a pass of their own</b><span>Agents supply names and dates in notes. Any that cannot be verified against a named source is deleted.</span></li>
-        <li><b>Decide conventions once</b><span>Footnotes or inline glosses, brackets, citation form and verse each changed during the first run, and each change was retrofitted across finished chapters.</span></li>
-        <li><b>Scripts check everyone</b><span>A pattern in the coordinator's own merge script folded footnote definitions into paragraphs, and banned words came from the coordinator as well as the agents.</span></li>
-        <li><b>Publish the literal version</b><span>Two Japanese terms were both rendered "being" for two chapters and the translation read smoothly; only a reader with the source found the drift. The literal is now published as a file with the translation, with the source word at the first use of each glossary term.</span></li>
-        <li><b>One English word for each term</b><span>A reading of every page found 180 places where one English word stood for two of Kuki's terms, among them "ground", "encounter", "moment" and "determination". Separating them took over 700 edits. Each glossary term now gets its own English word before the first batch, and the check reports any word the glossary gives twice.</span></li>
-        <li><b>Read both versions against the images last</b><span>The read-through compares the translation with the literal, so it cannot see a fault the two share. Ten readers working page by page from the images after every other pass found 28 errors of meaning.</span></li>
-        <li><b>Settle doubts at full resolution</b><span>Three of four readings left doubtful on reader crops were settled at once on the full-resolution page. Two of Kuki's digrams had been printed upside down because their Unicode characters were chosen by name, not by shape.</span></li>
-        <li><b>Check every note against the page</b><span>The page reading of the text did not catch faults in the notes. Eight readers then checked all 481 against the page and the sources: 427 were right, 47 needed a fix, 11 went to the translator. Half the fixes were transcriptions, such as classical Chinese punctuated from a modern edition and post-war character forms.</span></li>
-        <li><b>Sweep the glyphs after a new character</b><span>A correction brought in <span class="jp-inline">𩨒</span>, which none of the book's fonts had. It got a fallback font of its own, rather than a similar character.</span></li>
-        <li><b>Reserve the DOI, print it, then deposit</b><span>The Kuki book carries its DOI on the imprint page and the cover. Files cannot be changed once a record is published, so what goes into the deposit is decided first, and every count in the description is taken from the deposited build.</span></li>
-        <li><b>Say what was not consulted</b><span>The checks read digitised material. A French monograph on the book is in print only, and three Japanese monographs were not read; the Translator's Note is to name them in the next version.</span></li>
-        <li><b>Build the book from the first chapter</b><span>Tables that could not break across pages, notes lost from captions and missing glyphs all surfaced at the end.</span></li>
-      </ol>
-      <p class="src-link"><a href="https://github.com/vector-humanities/vector-translation/blob/main/method/rules.md">method/rules.md</a></p>
+    </div>
+
+    <div class="item">
+      <h3>The OCR</h3>
+      <div>
+        <p>The National Diet Library's OCR of the pre-war vertical text reads <span lang="ja">偶然</span> as <span lang="ja">借然</span> and <span lang="ja">必ず</span> as <span lang="ja">流す</span>, and is kept only for searching. It misreads <span lang="ja">根據</span> in five different ways, so finding every instance meant reading every page image. A reading made with macOS Vision, with a box for each character, did better on pp. 1–11, the only pages with a hand transcription to compare: <span lang="ja">偶然</span> was right 71 times in 72, <span lang="ja">根據</span> 2 in 2 and <span lang="ja">必然</span> 31 in 31, with between 86% and 94% of each page's characters matching. It still misreads Latin, running heads, sideways digits and Kuki's inline figures, and is used for search and for cropping passages.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <h3>Still to do</h3>
+      <div>
+        <p>The published literal is to give the Japanese in square brackets at the first use of each glossary term in each section. For Kuki that is about 590 first uses across 53 sections, each to be checked on the page images.</p>
+      </div>
     </div>
   </section>
 
-  <section id="toolkit">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">03 · Toolkit</p>
-        <h2>Skills, templates and tools</h2>
+  <section id="bench" class="wrap" aria-labelledby="bench-head">
+    <div class="section-bar"><h2 id="bench-head">The research bench</h2></div>
+    <div class="bench">
+      <div>
+        <p>A translation is read and worked through on a research bench built from the translation template of <a href="https://github.com/critical-code-studies/bench-kit">bench-kit</a>, which reads the method's layout of page images, two versions, glossary and change lists. The first is the <a href="https://vector-humanities.github.io/kuki-bench/">Kuki bench</a> (<a href="https://github.com/vector-humanities/kuki-bench">source</a>). It holds a copy of the translation at a named commit. A correction made on the bench is saved as a change list for <code>vt_apply.py</code> and applied in the working repository.</p>
+        <dl class="record">
+          <dt>Pages</dt><dd>Each page image of the 1948 printing beside the translation, with the literal translation one switch away. The library's images are two-page spreads; the bench shows the half that matches each page.</dd>
+          <dt>Glossary</dt><dd>Each source term, its renderings and where each falls, section by section. ⚠ marks an English word that renders more than one source term.</dd>
+          <dt>Changes</dt><dd>The change lists of the terminology pass and the read-through, each change at its page with the Japanese, and whether it is in the text now.</dd>
+          <dt>Search</dt><dd>A Japanese word in the library's OCR and in the translation. Old character forms are read as new, and a search can allow one character wrong, since the OCR misreads.</dd>
+          <dt>Images</dt><dd>Kuki's 22 figures, in print and archival form, with English labels set on the figure and a key under the caption.</dd>
+          <dt>Library</dt><dd>Works on the book, with ratings and annotations through a private Hypothesis group.</dd>
+        </dl>
       </div>
-      <div class="kits">
-        <div class="kit reveal">
-          <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h18l6 6v22H8z"/><path d="M26 6v6h6"/><path d="M13 19h14M13 24h14M13 29h9"/></svg>
-          <h3>Skills</h3>
+      <div class="bench-shots">
+        <figure class="shot"><img src="assets/shots/kuki-bench-pages.jpg" alt="The Kuki bench's Pages view: the page image of p. 148 of the 1948 printing on the left, the translation of that page on the right" width="1600" height="1000" loading="lazy"><figcaption>Page 148 beside the translation.</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/kuki-bench-compare.jpg" alt="The translation and the literal translation of p. 148 side by side" width="1600" height="1000" loading="lazy"><figcaption>The translation and the literal translation, held at the same page.</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/kuki-bench-figure.jpg" alt="Kuki's Figure 1, a square divided by its diagonals, with English labels set beside the Japanese" width="1600" height="1000" loading="lazy"><figcaption>Kuki's Figure 1 (p. 77) with its English labels.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="wrap" aria-labelledby="rules-head">
+    <div class="section-bar"><h2 id="rules-head">Rules from practice</h2></div>
+    <p class="open">Each rule comes from something that went wrong, or had to be corrected, in the Kuki translation. These are twenty of them; the full list is in <a href="https://github.com/vector-humanities/vector-translation/blob/main/method/rules.md">rules.md</a>.</p>
+    <ul class="rules">
+        <li><h3>Translate from the images</h3><p>OCR of the pre-war vertical Japanese read <span lang="ja">偶然</span> as <span lang="ja">借然</span>. It served only for searching.</p></li>
+        <li><h3>Survey every page first</h3><p>The printed contents gave wrong section pages throughout and left out the author's own preface, which turned up at the book-design stage.</p></li>
+        <li><h3>Fix core terms before the pilot</h3><p><span lang="ja">存在</span> and <span lang="ja">有</span> were both rendered "being", the default of the English corpus, for two chapters until an existing draft separated existence from being. The change needed a pass over the whole book.</p></li>
+        <li><h3>Build a translation corpus first</h3><p>On the first run, existing translations came to hand one at a time, and each changed the translation after it was drafted. For Rang, 38 sources were read before the pilot and every rendering of the author's terms tabled with its page.</p></li>
+        <li><h3>The translation adds nothing absent from the literal</h3><p>The read-through found 116 faults, mostly added inference words, dropped hedges and moved emphasis. It now runs on each part as it returns.</p></li>
+        <li><h3>Keep the literal version throughout</h3><p>It was dropped for one chapter and had to be restarted. Every later correction to the translation was found through it.</p></li>
+        <li><h3>Record witness checks separately</h3><p>No check the agents ran on their own output found the existence and being drift. Change lists now record whether each change came from an internal check or from a witness, and the Translator's Note says which passages a witness has seen.</p></li>
+        <li><h3>Mark every addition</h3><p>Translator's notes are footnotes beginning "Tr."; insertions into the author's sentences go in brackets <span lang="ja">〔 〕</span>.</p></li>
+        <li><h3>Check attributions as a pass of their own</h3><p>Agents supply names and dates in notes. Any that cannot be verified against a named source is deleted.</p></li>
+        <li><h3>Decide conventions once</h3><p>Footnotes or inline glosses, brackets, citation form and verse each changed during the first run, and each change was retrofitted across finished chapters.</p></li>
+        <li><h3>Run the scripts on the coordinator's work too</h3><p>A pattern in the coordinator's own merge script folded footnote definitions into paragraphs, and banned words came from the coordinator as well as the agents.</p></li>
+        <li><h3>Publish the literal version</h3><p>Two Japanese terms were both rendered "being" for two chapters and the translation read smoothly; only a reader with the source found the drift. The literal is now published as a file with the translation, with the source word at the first use of each glossary term.</p></li>
+        <li><h3>One English word for each term</h3><p>A reading of every page found 180 places where one English word stood for two of Kuki's terms, among them "ground", "encounter", "moment" and "determination". Separating them took over 700 edits. Each glossary term now gets its own English word before the first batch, and the check reports any word the glossary gives twice.</p></li>
+        <li><h3>Read both versions against the images last</h3><p>The read-through compares the translation with the literal, so a fault the two share goes unseen. Ten readers working page by page from the images after every other pass found 28 errors of meaning.</p></li>
+        <li><h3>Settle doubts at full resolution</h3><p>Three of four readings left doubtful on reader crops were settled at once on the full-resolution page. Two of Kuki's digrams had been printed upside down because their Unicode characters had been chosen by name. Symbols are now compared with the print.</p></li>
+        <li><h3>Check every note against the page</h3><p>The page reading of the text did not catch faults in the notes. Eight readers then checked all 481 against the page and the sources: 427 were right, 47 needed a fix, 11 went to the translator. Half the fixes were transcriptions, such as classical Chinese punctuated from a modern edition and post-war character forms.</p></li>
+        <li><h3>Sweep the glyphs after a new character</h3><p>A correction brought in <span lang="ja">𩨒</span>, which none of the book's fonts had. A fallback font was added for it.</p></li>
+        <li><h3>Reserve the DOI, print it, then deposit</h3><p>The Kuki book carries its DOI on the imprint page and the cover. Files cannot be changed once a record is published, so what goes into the deposit is decided first, and every count in the description is taken from the deposited build.</p></li>
+        <li><h3>Name the scholarship not consulted</h3><p>The checks read digitised material. A French monograph on the book is in print only, and three Japanese monographs were not read; the Translator's Note is to name them in the next version.</p></li>
+        <li><h3>Build the book from the first chapter</h3><p>Tables that could not break across pages, notes lost from captions and missing glyphs all surfaced at the end.</p></li>
+    </ul>
+  </section>
+
+  <section id="toolkit" class="wrap" aria-labelledby="toolkit-head">
+    <div class="section-bar"><h2 id="toolkit-head">Toolkit</h2></div>
+    <div class="kits">
+        <div>
+          <h3><a href="https://github.com/vector-humanities/vector-translation/tree/main/skills">Skills</a></h3>
           <p>Claude Code skills, one for each stage, with the coordinator's skill as the entry point.</p>
           <dl>
             <dt>vector-translation</dt><dd>Roles, stages and which skill to use when</dd>
@@ -152,27 +279,23 @@
             <dt>vt-apparatus</dt><dd>Fact sheet, preface, Translator's Note, appendices, index, figures</dd>
             <dt>vt-book</dt><dd>Handover to Vector Book, returns, post-design check, sign-off</dd>
           </dl>
-          <p class="src"><a href="https://github.com/vector-humanities/vector-translation/tree/main/skills">skills/</a></p>
         </div>
-        <div class="kit reveal">
-          <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="2"/><path d="M6 14h28M14 14v20"/><path d="M18 20h12M18 25h12M18 30h8" stroke-dasharray="2 2.5"/></svg>
-          <h3>Templates</h3>
+        <div>
+          <h3><a href="https://github.com/vector-humanities/vector-translation/tree/main/templates">Templates</a></h3>
           <p>The documents each project fills in before agents start.</p>
           <dl>
             <dt>BRIEF-translate.md</dt><dd>Brief shared by every translating agent</dd>
-            <dt>BRIEF-readthrough.md · BRIEF-terms.md · BRIEF-notes.md</dt><dd>Briefs for the checking passes, the note check among them</dd>
+            <dt>BRIEF-readthrough.md, BRIEF-terms.md, BRIEF-notes.md</dt><dd>Briefs for the checking passes, the note check among them</dd>
             <dt>conventions.md</dt><dd>The decisions to make before the pilot</dd>
             <dt>glossary.csv</dt><dd>Binding terms, read by briefs and checks</dd>
-            <dt>change-list.md · STATUS.md</dt><dd>Correction format with origin; dated project status</dd>
-            <dt>witness.md · return.md</dt><dd>A witness check; a return from the book side</dd>
-            <dt>figures.csv · book.toml</dt><dd>The figure list tools read; the manifest for Vector Book</dd>
+            <dt>change-list.md, STATUS.md</dt><dd>Correction format with origin; dated project status</dd>
+            <dt>witness.md, return.md</dt><dd>A witness check; a return from the book side</dd>
+            <dt>figures.csv, book.toml</dt><dd>The figure list tools read; the manifest for Vector Book</dd>
             <dt>corpus/</dt><dd>Sources, term tables, style note and finds</dd>
           </dl>
-          <p class="src"><a href="https://github.com/vector-humanities/vector-translation/tree/main/templates">templates/</a></p>
         </div>
-        <div class="kit reveal">
-          <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l7 7-7 7"/><path d="M18 28h14"/></svg>
-          <h3>Tools</h3>
+        <div>
+          <h3><a href="https://github.com/vector-humanities/vector-translation/tree/main/tools">Tools</a></h3>
           <p>Five scripts in the Python standard library, run by the coordinator.</p>
           <dl>
             <dt>vt_apply.py</dt><dd>Applies change lists. Each OLD must match its file exactly once; a dry run reports the matches, by origin (internal checks or witnesses), before anything is written.</dd>
@@ -181,196 +304,35 @@
             <dt>vt_corpus.py</dt><dd>Merges the corpus term tables and reports each term's attested renderings, with their sources, against the glossary.</dd>
             <dt>vt_bookcheck.py</dt><dd>Post-design check: the typeset book against the translation's own text, every word, note and heading, with each difference located.</dd>
           </dl>
-          <p class="src"><a href="https://github.com/vector-humanities/vector-translation/tree/main/tools">tools/</a></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="bench">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">04 · Bench</p>
-        <h2>The research bench</h2>
-      </div>
-      <div class="prose indent reveal">
-        <p>A translation is read and worked through on a research bench built from the translation template of <a href="https://github.com/critical-code-studies/bench-kit">bench-kit</a>, which reads the method's layout: page images, the literal translation, the translation, the glossary and the change lists. The first is the <a href="https://vector-humanities.github.io/kuki-bench/">Kuki bench</a>, which is public. It holds a copy of the translation at a named commit; the working repository is the master, and a correction made on the bench is saved as a change list for <code>vt_apply.py</code>, not written into the text.</p>
-        <dl class="tools">
-          <dt>Pages</dt><dd>Each page image of the 1948 printing beside the translation, with the literal translation one switch away. The library's images are two-page spreads; the bench shows the half that matches each page.</dd>
-          <dt>Glossary</dt><dd>Each source term, its renderings and where each falls, section by section. ⚠ marks an English word that renders more than one source term.</dd>
-          <dt>Changes</dt><dd>The change lists of the terminology pass and the read-through, each change at its page with the Japanese, and whether it is in the text now.</dd>
-          <dt>Search</dt><dd>A Japanese word in the library's OCR and in the translation. Old character forms are read as new, and a search can allow one character wrong, since the OCR misreads.</dd>
-          <dt>Images</dt><dd>Kuki's 22 figures, in print and archival form, with English labels set on the figure and a key under the caption.</dd>
-          <dt>Library</dt><dd>Works on the book, with ratings and annotations through a private Hypothesis group.</dd>
-        </dl>
-      </div>
-      <div class="shots indent">
-        <figure class="shot wide reveal"><img src="assets/shots/kuki-bench-pages.jpg" alt="The Kuki bench's Pages view: the page image of p. 148 of the 1948 printing on the left, the translation of that page on the right" loading="lazy" width="1600" height="1000"><figcaption>Pages: p. 148, where Kuki defines contingency as the Encounter of two independent elements, beside the page image.</figcaption></figure>
-        <figure class="shot reveal"><img src="assets/shots/kuki-bench-compare.jpg" alt="The translation and the literal translation of p. 148 side by side" loading="lazy" width="1600" height="1000"><figcaption>Compare: the translation and the literal translation, held at the same page.</figcaption></figure>
-        <figure class="shot reveal"><img src="assets/shots/kuki-bench-figure.jpg" alt="Kuki's Figure 1, a square divided by its diagonals, with English labels set beside the Japanese" loading="lazy" width="1600" height="1000"><figcaption>Images: Figure 1 (p. 77) with its English labels. A label runs along a diagonal where Kuki's characters do.</figcaption></figure>
-        <figure class="shot wide reveal"><img src="assets/shots/kuki-bench-figures.jpg" alt="A grid of Kuki's 22 figures with their page numbers" loading="lazy" width="1600" height="833"><figcaption>Images: the 22 figures, from the National Diet Library's page images.</figcaption></figure>
-      </div>
-      <p class="src-link indent"><a href="https://vector-humanities.github.io/kuki-bench/">vector-humanities.github.io/kuki-bench</a> · <a href="https://github.com/vector-humanities/kuki-bench">github.com/vector-humanities/kuki-bench</a></p>
-    </div>
-  </section>
-
-  <section id="changes">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">05 · Changes</p>
-        <h2>Small changes: the Kuki record</h2>
-      </div>
-      <div class="prose indent case-study reveal">
-        <p>Most of the changes the checks made to the Kuki translation were small: a hedge, a grammatical person, a connective, an emphasis mark, a capital. Each is kept in a change list with its page, the Japanese and the reason. Page numbers are those of the 1948 printing.</p>
-
-        <h3>The read-through</h3>
-        <p>An agent compared the translation with the literal, range by range, with the page images for disputes. It is an internal check.</p>
-        <div class="stats">
-          <div><b>39</b><span>adds</span></div>
-          <div><b>58</b><span>changes</span></div>
-          <div><b>19</b><span>drops</span></div>
-          <div><b>116</b><span>fixes in all</span></div>
-        </div>
-        <p>A separate pass on the verse made 55 more.</p>
-        <ul class="edits">
-          <li><span class="loc">p. 3 · hedge</span><span class="lbl">before</span>Some will think that quantum theory takes contingency as its problem.<br><span class="lbl">after</span>Some may think that quantum theory takes contingency as its problem.<span class="why"><span class="jp-inline">考へる者があるかも知れない</span>: the hedge is Kuki's.</span></li>
-          <li><span class="loc">p. 22 · attribution</span><span class="lbl">before</span>to express necessity we must choose the generic judgement (Lotze …)<br><span class="lbl">after</span>one must choose the generic judgement (Lotze …). That is what Lotze says.<span class="why">Kuki writes <span class="jp-inline">といふのである</span>, reporting the view. With "we", it read as his own, though he goes on to reject it.</span></li>
-          <li><span class="loc">p. 33 · emphasis</span>Italics render Kuki's emphasis dots (<span class="jp-inline">圏点</span>). In one sentence italics on <i>law</i> and <i>exception</i> were removed, since the page image shows no dots on <span class="jp-inline">法則</span> or <span class="jp-inline">例外</span> there; in the next they were restored on <i>law</i>, where it does.</li>
-          <li><span class="loc">p. 38 · sense</span><span class="lbl">before</span>for the blind a dream is something heard more than seen<br><span class="lbl">after</span>is not something seen but something heard<span class="why"><span class="jp-inline">見るものではなくて聞くもの</span>: "more than" softened the claim.</span></li>
-          <li><span class="loc">p. 292 · connective</span><span class="lbl">before</span>so that as the necessary-contingent it is at once pushed away<br><span class="lbl">after</span>and which, as the necessary-contingent, is at once pushed away<span class="why">Kuki gives two coordinate predicates; "so that" made the second a result of the first.</span></li>
-          <li><span class="loc">p. 316 · inference</span>"consequently" removed from "The first quadrant (I) and the third quadrant (III) are consequently the field".<span class="why">There is no inference marker in the Japanese.</span></li>
-        </ul>
-        <figure class="shot reveal" style="margin-top:32px"><img src="assets/shots/kuki-bench-change.jpg" alt="The bench's Changes view filtered to one entry: p. 3, Some will think changed to Some may think, with the Japanese" loading="lazy" width="1600" height="333"><figcaption>Changes on the bench: the p. 3 entry, with its reason and whether it is in the text now.</figcaption></figure>
-
-        <h3>Existence and being</h3>
-        <p>For two chapters of the first run, <span class="jp-inline">存在</span> and <span class="jp-inline">有</span> were both rendered "being" (the default of English philosophical prose). A specialist's draft of the Introduction, made outside the run, separated them, and so <span class="jp-inline">存在</span> became existence, <span class="jp-inline">有</span> being and <span class="jp-inline">無</span> nothingness. A terminology pass then carried the decision through the book, in 67 entries across both versions; at p. 80, for example, Cournot's <i>hasard par néant de causalité</i>, which Kuki writes <span class="jp-inline">因果性の非存在による偶然</span>, went from "the non-being of causality" to "the non-existence of causality". In the case of <span class="jp-inline">實在理由</span> (<i>ratio essendi</i>) the change made a new clash, which the checkers found. It had been "ground of being", which now pointed to <span class="jp-inline">有</span>, and so it became "ground of reality".</p>
-        <figure class="shot reveal"><img src="assets/shots/kuki-bench-changes.jpg" alt="The bench's Changes view listing terminology-pass entries in which being became existence, each with the Japanese" loading="lazy" width="1600" height="656"><figcaption>Changes: terminology-pass entries, each with the Japanese.</figcaption></figure>
-
-        <h3>One English word for two terms</h3>
-        <p>The bench's glossary flagged three English words that each rendered two of Kuki's terms: "ground" (<span class="jp-inline">根據</span>, <span class="jp-inline">理由</span>), "encounter" (<span class="jp-inline">邂逅</span>, <span class="jp-inline">遭遇</span>) and "modality" (<span class="jp-inline">樣相</span>, <span class="jp-inline">樣相性</span>). Before a decision, agents read every page image and matched each of these English words in both versions to its Japanese; the OCR could not be used, since it reads <span class="jp-inline">根據</span> in five different wrong forms. On the printed pages <span class="jp-inline">根據</span> occurs 22 times, <span class="jp-inline">理由</span> 162, <span class="jp-inline">邂逅</span> 47, <span class="jp-inline">遭遇</span> 16, <span class="jp-inline">樣相</span> 44 and <span class="jp-inline">樣相性</span> 48. The reading also found "mode" for <span class="jp-inline">樣相</span> in five places where "mode" belongs to <span class="jp-inline">樣態</span>.</p>
-        <p>On 9 November 2026 the translator decided to keep each pair apart with a capital. As the Translator's Note puts it, the capital marks the term Kuki uses for his own metaphysical determination, and so <span class="jp-inline">根據</span> becomes Ground and <span class="jp-inline">理由</span> ground, <span class="jp-inline">邂逅</span> Encounter and <span class="jp-inline">遭遇</span> encounter, <span class="jp-inline">樣相性</span> Modality and <span class="jp-inline">樣相</span> modality. Verbs (<span class="jp-inline">邂逅する</span>, <span class="jp-inline">根據づける</span>) stay in lower case, with the Japanese given. In addition, the headings in Kuki's text were put into sentence case, and any sentence that would have opened with a lower-case term was rewritten. Where Kuki himself sets the two words side by side, as at p. 148, the Japanese is kept beside the English: "encounter or Encounter, as <i>sōgū</i> (<span class="jp-inline">遭遇</span>) or <i>kaikō</i> (<span class="jp-inline">邂逅</span>)".</p>
-        <p>Three alternatives were weighed. "Foundation" or "basis" for <span class="jp-inline">根據</span>: "basis" already renders <span class="jp-inline">基礎</span>, and Hegel's <i>Grund</i> at p. 324 would no longer read as Hegel. "Reason" for <span class="jp-inline">理由</span>: "reason" renders <span class="jp-inline">理性</span>, <i>Vernunft</i>. Italics: italics already render Kuki's emphasis dots.</p>
-        <div class="shots">
-          <figure class="shot reveal"><img src="assets/shots/kuki-bench-glossary.jpg" alt="The bench's Glossary on 9 November, filtered for ground: Ground and ground both flagged, with the same counts per section" loading="lazy" width="1600" height="533"><figcaption>9 November: the ⚠ check and the counts compared words without regard to case, so Ground and ground were flagged and counted together.</figcaption></figure>
-          <figure class="shot reveal"><img src="assets/shots/kuki-bench-glossary-case.jpg" alt="The bench's Glossary on 27 November, filtered for ground: Ground and ground unflagged, with separate counts per section" loading="lazy" width="1600" height="644"><figcaption>27 November: the bench counts by case. Ground (<span class="jp-inline">根據</span>) and ground (<span class="jp-inline">理由</span>) fall in different places, and neither is flagged.</figcaption></figure>
-        </div>
-
-        <h3>A second reading against the page images</h3>
-        <p>After every other pass, on 10 November, ten readers (each with a block of pages) read both versions against the 1948 images. They found 28 errors of meaning, 31 queries, 180 places where one English word stood for two terms and 101 departures from the glossary. The translator decided each of these, and 86 edits on 26 pages were applied in all, each checked on the scan first.</p>
-        <ul class="edits">
-          <li><span class="loc">p. 6 · omission</span><span class="lbl">before</span>it takes on the form of self-identity<br><span class="lbl">after</span>it takes on the form of self-preservation or self-identity<span class="why">A clause dropped from both versions.</span></li>
-          <li><span class="loc">p. 81 · modality</span>"in order to" became "only in order to"; at p. 125, "too" became "originally".<span class="why">The read-through could not see either: the literal had the same wording.</span></li>
-          <li><span class="loc">p. 68 · sense</span><span class="jp-inline">目的々</span>, rendered "purpose", became "teleological".</li>
-          <li><span class="loc">p. 47 · citation</span>A page reference given as 138 is 136 in Kuki's print.</li>
-        </ul>
-
-        <h3>Separating the shared words</h3>
-        <p>The translator then gave each of the shared terms its own English: <span class="jp-inline">基礎づける</span> found and <span class="jp-inline">基く</span> rest on; <span class="jp-inline">契機</span> moment and <span class="jp-inline">瞬間</span> instant; <span class="jp-inline">規定</span> determination, <span class="jp-inline">限定</span> delimitation and <span class="jp-inline">決定</span> decision; free-standing <span class="jp-inline">偶然</span> the contingent and <span class="jp-inline">現實</span> the actual, beside contingency and actuality for the <span class="jp-inline">-性</span> forms. Twelve readers proposed 503 edits; 451 were applied on 157 pages. A further 71 edits set <span class="jp-inline">必然</span>, <span class="jp-inline">可能</span> and <span class="jp-inline">不可能</span> apart from <span class="jp-inline">必然性</span>, <span class="jp-inline">可能性</span> and <span class="jp-inline">不可能性</span>: the necessary, the possible and the impossible beside necessity, possibility and impossibility.</p>
-        <p>One rule did not hold. "Decide" for <span class="jp-inline">決定</span> worked where Kuki means a choice; where he means a cause it did not, and all 30 edits proposed for those places were dropped. "Determination" therefore still renders both <span class="jp-inline">規定</span> and causal <span class="jp-inline">決定</span>, as the glossary says, and the bench flags it; the Translator's Note lists it with the other words that remain shared.</p>
-        <figure class="shot reveal"><img src="assets/shots/kuki-bench-glossary-determ.jpg" alt="The bench's Glossary filtered for determin: determination flagged for both 規定 and 決定" loading="lazy" width="1600" height="611"><figcaption>The one ⚠ left in the glossary: "determination" for <span class="jp-inline">規定</span> and for <span class="jp-inline">決定</span> in its causal sense.</figcaption></figure>
-
-        <h3>Shapes and full resolution</h3>
-        <p>Readers worked from crops about 1,000 pixels wide. Of four readings left doubtful at that size, three were settled at once on the full-resolution page. At p. 151 two of Kuki's digrams had been printed reversed: their Unicode characters had been chosen by name, and Unicode draws "lesser yang" and "lesser yin" the other way up from his figures.</p>
-
-        <h3>The OCR</h3>
-        <p>The National Diet Library's OCR of the pre-war vertical text is unreliable, and so it is kept only for searching. It reads <span class="jp-inline">偶然</span> as <span class="jp-inline">借然</span> and <span class="jp-inline">必ず</span> as <span class="jp-inline">流す</span>. Indeed, even search fails for some terms, so that finding every <span class="jp-inline">根據</span> meant reading every page image. A positional reading made with macOS Vision (that is, a box for each character) does better, at least on the pages where it has been checked. Compared with a hand transcription of pp. 1-11, it read <span class="jp-inline">偶然</span> 71 times in 72, <span class="jp-inline">根據</span> 2 in 2 and <span class="jp-inline">必然</span> 31 in 31, and got between 0.86 and 0.94 of each page's characters right. It still misreads Latin, running heads, sideways digits and Kuki's inline figures. It is used for search and for cropping a passage, then, but not as a source.</p>
-
-        <h3>Every note against the page</h3>
-        <p>On 27 November eight readers took the 481 translator's notes, about 60 each, and read every note against the full-resolution page and, for its facts, against a primary source or reference work. They checked in a fixed order: the Japanese, Chinese or European text quoted in the note, character by character; romanisation; the note's own translations; facts, each with a URL; agreement with the sentence annotated; and wording a published note should not carry.</p>
-        <div class="stats">
-          <div><b>427</b><span>correct</span></div>
-          <div><b>47</b><span>fixes</span></div>
-          <div><b>11</b><span>queries</span></div>
-          <div><b>45</b><span>fixes applied</span></div>
-        </div>
-        <p>Of the 47 fixes, 24 were transcriptions, 11 facts, 9 disagreements with the sentence or the term rules, and 3 working text left in a note. The text after this check is the book's version 1.1.</p>
-        <ul class="edits">
-          <li><span class="loc">p. 70 · citation</span>Aristotle's <i>Metaphysics</i> Λ, read as Δ at low resolution, corrected on the full-resolution page.</li>
-          <li><span class="loc">punctuation</span>In nine notes classical Chinese had been copied with the commas of a modern edition, where the 1948 page has only reading marks, or the reverse. Quotations are now copied from the page.</li>
-          <li><span class="loc">p. 30 · character</span><span class="jp-inline">肌</span> in a quotation from the <i>Liezi</i> is <span class="jp-inline">𩨒</span> on the page. No font in the book had it, so it is set from a font added for that one character.</li>
-          <li><span class="loc">fact</span>A note called Nishida and Kuki colleagues at Kyoto. Nishida retired in 1928 and Kuki joined in 1929.</li>
-          <li><span class="loc">term</span>One note explained <span class="jp-inline">者</span> in <span class="jp-inline">必然－偶然者</span> as "entity", while another note and the text had "the necessary-contingent". The translator fixed "the necessary-contingent" throughout.</li>
-        </ul>
-
-        <h3>Source words in the literal</h3>
-        <p>The published literal is to give the Japanese at the first use of each glossary term in each section (rule 21), in square brackets, since <span class="jp-inline">〔 〕</span> already marks the translator's insertions. For Kuki that is about 590 first uses across 53 sections, each to be checked on the page images. It has not yet been applied.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="kuki">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">06 · First case</p>
-        <h2>Kuki Shūzō, <i>The Problem of Contingency</i></h2>
-      </div>
-      <article class="case reveal">
-        <div class="cover">
-          <p class="jp" lang="ja">偶然性の問題</p>
-          <div class="cover-text">
-            <span class="tag">Preliminary</span>
-            <h3>The Problem of Contingency</h3>
-            <p class="by">Kuki Shūzō (<span lang="ja">九鬼周造</span>), Iwanami Shoten, 1935</p>
-          </div>
-        </div>
-        <div class="body">
-          <p>Kuki's study of contingency in its categorical, hypothetical and disjunctive forms, which has not previously been published in English in full. It was translated on 20 and 21 October 2026 from the National Diet Library page images of the 1948 printing, which are in the public domain.</p>
-          <div class="stats">
-            <div><b>331</b><span>printed pages</span></div>
-            <div><b>14</b><span>parts, two batches of seven</span></div>
-            <div><b>96,603</b><span>words, translation</span></div>
-            <div><b>481</b><span>translator's notes, each checked</span></div>
-            <div><b>116</b><span>read-through fixes</span></div>
-            <div><b>22</b><span>figures</span></div>
-            <div><b>238</b><span>pages, typeset book</span></div>
-            <div><b>$783</b><span>at API list prices, translation</span></div>
-          </div>
-          <p>Both versions were read in full against the page images in November 2026, and every note against the page and its sources. Version 1.1 of the book is on Zenodo, <a href="https://doi.org/10.5281/zenodo.24631692">doi:10.5281/zenodo.24631692</a>. Measured from the session transcripts to 27 November, the translation took 1,826 million tokens through the models (97.7% of them cache reads), $783 at Anthropic's API list prices, and the tools built around it 1,541 million, $582; the work ran on a subscription, so these are not the sums paid. Still to be checked against the <i>Kuki Shūzō zenshū</i> and Omodaka Hisayuki's French translation (1966).</p>
-          <p><a href="https://vector-humanities.github.io/kuki-bench/">The research bench, with both versions and the book</a> · <a href="https://vector-humanities.github.io/#projects">The project at Vector Humanities</a></p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="next">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="num">07 · Next</p>
-        <h2>Florens Christian Rang</h2>
-      </div>
-      <article class="case reveal">
-        <div class="cover">
-          <p class="de" lang="de">Historische Psychologie des Karnevals</p>
-          <div class="cover-text">
-            <span class="tag">Pilot</span>
-            <h3>Historical Psychology of Carnival</h3>
-            <p class="by">with <i>Faith, Love and Industriousness: A Letter to Walther Rathenau</i>. <i>Die Kreatur</i> 2, 1927/28</p>
-          </div>
-        </div>
-        <div class="body">
-          <p>The second vector translation, and the first from German. Two texts Rang left unpublished at his death in 1924 and <i>Die Kreatur</i> printed in 1927/28: an essay on carnival and its laughter of scorn, from a lecture of 1909, and a letter of 1914 answering Walther Rathenau's critique of mechanisation. No English translation of either has been found. Rang was a close interlocutor of Walter Benjamin in the years of the Trauerspiel book.</p>
-          <div class="stats">
-            <div><b>2</b><span>texts</span></div>
-            <div><b>70</b><span>printed pages</span></div>
-            <div><b>25,000</b><span>words (about)</span></div>
-            <div><b>1909, 1914</b><span>written</span></div>
-          </div>
-          <p>Translated from the page images of the 1927/28 printing, which are in the public domain. The first run with a translation corpus before the pilot, and with the book handed to Vector Book from the first section on. Source survey done. The translation corpus was built from 38 sources by ten agents, with 1,620 renderings of Rang's terms tabled by page. The pilot section, the core terms and the conventions are with the translator.</p>
-          <p><a href="https://archive.org/details/die-kreatur_1927-1928_2"><i>Die Kreatur</i> 2 at the Internet Archive</a> · <a href="https://github.com/vector-humanities/vector-translation/blob/main/method/languages/german.md">Notes for German sources</a></p>
-        </div>
-      </article>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>Vector Translation is a <a href="https://vector-humanities.github.io/">Vector Humanities</a> method. <a href="https://github.com/dmberry">David M. Berry</a>, University of Sussex.</p>
-    <p>Licence: <a href="https://github.com/vector-humanities/vector-translation/blob/main/LICENSE">GPL-3.0</a> · <a href="https://github.com/vector-humanities/vector-translation">github.com/vector-humanities/vector-translation</a></p>
-  </div>
+<footer class="site-footer wrap">
+  <p>Vector Translation is a <a href="https://vector-humanities.github.io/">Vector Humanities</a> method by <a href="https://github.com/dmberry">David M. Berry</a>, University of Sussex.</p>
+  <p><a href="https://github.com/vector-humanities/vector-translation">Source on GitHub</a>, <a href="https://github.com/vector-humanities/vector-translation/blob/main/LICENSE">GPL-3.0</a>. Cite: <a href="https://doi.org/10.5281/zenodo.23715274">doi:10.5281/zenodo.23715274</a></p>
 </footer>
 
-<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    function current() {
+      var a = root.getAttribute('data-theme');
+      if (a) return a;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function label() { btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('vh-theme', next); } catch (e) {}
+      label();
+    });
+    if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    label();
+  })();
+</script>
 </body>
 </html>

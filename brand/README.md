@@ -15,7 +15,7 @@ On the site the two solids turn slowly about the vertical axis. The top vertex l
 
 Grounds: `paper` (#f6f2e9, beams #1a1aff, source ink #141518 at low strength), `night` (#0c0e1c, beams #8a90ff), `electric` (#1a1aff, beams white). Vermilion #ff4a24 (#ff6a45 on dark grounds). Type: Cormorant Garamond 600 caps, tracked, for the wordmark VECTOR TRANSLATION; IBM Plex Mono for the line "a Vector Humanities method"; Source Serif 4 for text.
 
-`src/mark.py` writes the SVGs, the favicon, the avatar and card SVGs, the header mark used inline in `index.html` (`src/header-mark.txt`, coloured by the `.mk` classes in `assets/style.css`) and a contact sheet (`src/sheet.html`):
+`src/mark.py` writes the SVGs, the favicon, the avatar and card SVGs, an inline header mark (`src/header-mark.txt`; not used since December 2026, when the site moved to the Vector Humanities design) and a contact sheet (`src/sheet.html`):
 
 ```bash
 python3 brand/src/mark.py brand assets
