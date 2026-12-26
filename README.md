@@ -55,7 +55,7 @@ python3 tools/vt_apply.py fixes-*.md --target translation=text/translation.md --
 python3 tools/vt_assemble.py text/translation --front front --back back -o build/translation.md
 ```
 
-`vt_apply.py` is a dry run unless given `--write`, and refuses any change whose old text does not match exactly once. `vt_check.py --glossary` counts each term's rendering and its competitors, reports any English rendering given for more than one source term, and counts renderings that differ only by case (Ground, ground) separately. In footnotes it warns of hedges a check could resolve, image numbers, note ids and mentions of the literal or readable version (rule 27).
+`vt_apply.py` is a dry run unless given `--write`, and refuses any change whose old text does not match exactly once. `vt_check.py --glossary` counts each term's rendering and its competitors, reports any English rendering given for more than one source term, and counts renderings that differ only by case (Ground, ground) separately. Terms are matched as whole words unless `--match prefix` (with endings: *vektorrom* in *vektorrommet*) or `--match part` (also inside compounds) is given, for target languages that add endings or join compounds; an optional `match` column sets this for one row, and the rendering column may be named `target` instead of `english`. A competitor that does not occur is listed with 0. `--allow-en-dash` permits en dashes outside number ranges, for a target language such as Norwegian that uses them. In footnotes it warns of hedges a check could resolve, image numbers, note ids and mentions of the literal or readable version (rule 27).
 
 ## Research bench
 
@@ -63,7 +63,7 @@ A translation is read and worked through on a research bench built from [bench-k
 
 ## Status
 
-Version 0.1.3, November 2026, distilled from one complete run, Kuki, its revision in November (rules 22 to 26) and the note check and deposit of its book (rules 27 to 31; see `CHANGELOG.md`). The Kuki book, version 1.1, is on Zenodo: [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692). The second, from German, is Florens Christian Rang's essay on carnival and his letter to Walther Rathenau (*Die Kreatur* 2, 1927/28): source survey and translation corpus done, the pilot with the translator.
+Version 0.1.4, December 2026, distilled from one complete run, Kuki, its revision in November (rules 22 to 26) and the note check and deposit of its book (rules 27 to 31; see `CHANGELOG.md`). The Kuki book, version 1.1, is on Zenodo: [doi:10.5281/zenodo.24631692](https://doi.org/10.5281/zenodo.24631692). The second, from German, is Florens Christian Rang's essay on carnival and his letter to Walther Rathenau (*Die Kreatur* 2, 1927/28): source survey and translation corpus done, the pilot with the translator.
 
 ## Citation
 

@@ -10,14 +10,24 @@ Checks:
   pages      [p. N] markers continuous and in order (gaps, duplicates, reversals)
   footnotes  every [^label] marker has exactly one definition, every definition
              is used, and every definition begins with the translator's prefix
-  banned     em and en dashes (an en dash between digits is allowed) and the
+  banned     em and en dashes (an en dash between digits is allowed; all en
+             dashes with --allow-en-dash, for a target language that uses
+             them, such as Norwegian) and the
              banned words and constructions (built-in list, extendable with --banned);
              in footnote definitions, warnings for hedges a check could resolve,
              image numbers, mentions of the literal or readable version, and
              note ids such as c3s14-1 (rule 27)
-  glossary   for each glossary row, counts of the agreed English and of each
-             listed competitor, to show drift; then any English rendering
-             given for more than one source term. Renderings that differ only
+  glossary   for each glossary row, counts of the agreed rendering and of each
+             listed competitor, to show drift; then any rendering given for
+             more than one source term. The rendering column is "target", or
+             "english" in older glossaries. Words are matched whole by default;
+             --match prefix also counts inflected forms (vektorrom in
+             vektorrommet, vektorrommene) and --match part counts the term
+             inside compounds as well, for languages that add endings or join
+             compounds (Norwegian, German). An optional "match" column sets
+             word, prefix or part for one row. Competitors with no occurrences
+             are listed with 0, so a term split between two target words
+             shows. Renderings that differ only
              by case (Ground, ground) are reported as kept apart by case and
              counted case-sensitively, so a translation that marks a term with
              a capital must not open a sentence with the lower-case term.
@@ -96,12 +106,12 @@ def check_footnotes(text, prefix):
     return faults, (len(marks), len(defs))
 
 
-def check_banned(text, extra):
+def check_banned(text, extra, allow_en_dash=False):
     faults, warnings = [], []
     for i, line in enumerate(text.splitlines(), 1):
         if "—" in line:
             faults.append(f"line {i}: em dash")
-        for m in re.finditer("–", line):
+        for m in ([] if allow_en_dash else re.finditer("–", line)):
             before, after = line[m.start() - 1:m.start()], line[m.end():m.end() + 1]
             if not (before.isdigit() and after.isdigit()):
                 faults.append(f"line {i}: en dash outside a number range")
@@ -119,11 +129,24 @@ def check_banned(text, extra):
     return faults, warnings
 
 
-def count(text, phrase, case=False):
+MATCH = {
+    "word": (r"(?<!\w)", r"(?!\w)"),     # whole word or phrase
+    "prefix": (r"(?<!\w)", r"\w*"),      # with endings: vektorrom, vektorrommet
+    "part": (r"\w*", r"\w*"),            # also inside compounds: tekstvektorrom
+}
+
+
+def count(text, phrase, case=False, match="word"):
     phrase = phrase.strip()
     if not phrase:
         return 0
-    return len(re.findall(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text, 0 if case else re.I))
+    before, after = MATCH.get(match, MATCH["word"])
+    return len(re.findall(before + re.escape(phrase) + after, text, 0 if case else re.I))
+
+
+def target(row):
+    """The agreed rendering: the "target" column, or "english" in older glossaries."""
+    return row.get("target") or row.get("english") or ""
 
 
 def renderings(eng):
@@ -142,29 +165,30 @@ def cased(rows):
     """Lower-cased renderings that the glossary gives in more than one case."""
     forms = {}
     for r in rows:
-        for e in renderings(r.get("english", "")):
+        for e in renderings(target(r)):
             forms.setdefault(e.lower(), set()).add(e)
     return {k for k, v in forms.items() if len(v) > 1}
 
 
-def glossary_report(text, rows):
+def glossary_report(text, rows, match="word"):
     case = cased(rows)
     out = []
     for r in rows:
-        eng = r.get("english", "")
+        eng = target(r)
+        how = (r.get("match") or "").strip() or match
         first = (renderings(eng) or [eng])[0]
-        comp = [c for c in r.get("competitors", "").split(";") if c.strip()]
-        out.append((r.get("source", ""), first, count(text, first, first.lower() in case),
-                    [(c.strip(), count(text, c, c.strip().lower() in case)) for c in comp]))
+        comp = [c for c in (r.get("competitors") or "").split(";") if c.strip()]
+        out.append((r.get("source", ""), first, count(text, first, first.lower() in case, how),
+                    [(c.strip(), count(text, c, c.strip().lower() in case, how)) for c in comp]))
     return out
 
 
 def shared_renderings(rows):
-    """English renderings given for more than one source term, and those kept
-    apart only by case."""
+    """Renderings given for more than one source term, and those kept apart
+    only by case."""
     by = {}
     for r in rows:
-        for e in renderings(r.get("english", "")):
+        for e in renderings(target(r)):
             by.setdefault(e, []).append(r.get("source", ""))
     shared = {e: s for e, s in by.items() if len(set(s)) > 1}
     lower = {}
@@ -182,7 +206,10 @@ def main():
     ap.add_argument("--no-pages", action="store_true")
     ap.add_argument("--no-footnotes", action="store_true")
     ap.add_argument("--banned", action="append", default=[], help="extra regular expression to ban (repeatable)")
-    ap.add_argument("--glossary", help="glossary.csv with columns source,reading,english,competitors,...")
+    ap.add_argument("--glossary", help="glossary.csv with columns source,reading,target (or english),competitors,...")
+    ap.add_argument("--match", choices=sorted(MATCH), default="word",
+                    help="how glossary terms are matched: word (default), prefix (with endings), part (also in compounds)")
+    ap.add_argument("--allow-en-dash", action="store_true", help="allow en dashes anywhere (e.g. the spaced Norwegian dash)")
     ap.add_argument("--body-from", help="regular expression for the line where the body text starts (page check only)")
     ap.add_argument("--body-until", help="regular expression for the first line after the body text, e.g. '^# Appendix' (page check only)")
     args = ap.parse_args()
@@ -216,7 +243,7 @@ def main():
             for f in faults:
                 print(f"  NOTE  {f}")
             bad |= bool(faults)
-        faults, warnings = check_banned(text, args.banned)
+        faults, warnings = check_banned(text, args.banned, args.allow_en_dash)
         print(f"banned: {len(faults)} faults, {len(warnings)} to check")
         for f in faults:
             print(f"  BAN   {f}")
@@ -225,9 +252,9 @@ def main():
         bad |= bool(faults)
         if args.glossary:
             rows = read_glossary(args.glossary)
-            print("glossary: agreed rendering, then competitors")
-            for src, eng, n, comp in glossary_report(text, rows):
-                extra = ", ".join(f"{c} {k}" for c, k in comp if k)
+            print(f"glossary: agreed rendering, then competitors (match: {args.match})")
+            for src, eng, n, comp in glossary_report(text, rows, args.match):
+                extra = ", ".join(f"{c} {k}" for c, k in comp)
                 print(f"  {src}  {eng} {n}" + (f"  | {extra}" if extra else ""))
             shared, by_case = shared_renderings(rows)
             for e, srcs in sorted(shared.items()):

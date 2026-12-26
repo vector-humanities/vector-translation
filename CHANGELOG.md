@@ -1,5 +1,8 @@
 # Changes
 
+## 2026-12-25 (0.1.4)
+- From the first test of a translation into Norwegian (English source): `vt_check.py --match prefix|part` counts glossary terms with endings and inside compounds, which whole-word matching missed (*vektorrom* counted 0 in *vektorrommet*, *vektorrommene*); an optional `match` column per glossary row; the rendering column may be named `target` as well as `english`; competitors with no occurrences listed with 0, so a source term split between two target words shows; `--allow-en-dash` for a target language that uses the spaced en dash. Whole-word matching stays the default, and counts on the Kuki master are unchanged.
+
 ## 2026-11-30 (0.1.3)
 - From the note check and deposit of the Kuki book (version 1.1): rules 27 to 31 (every note checked against the page in a pass of its own; a glyph sweep after any correction that brings in a new character; reserve the DOI, print it, then deposit; name the scholarship not consulted; search the sources before reporting a text absent). Rule 21: the literal version is published in a public repository or on the bench, and whether the deposit carries it is decided before the deposit; rule 22: a compound rendered two ways is a glossary decision. Method §7 (pass 7, note check; query files closed by the translator in one sitting), §8 (scholarship not consulted; image sources and captions recorded at first use), §9 (book version in `[imprint] edition`; deposit procedure), §11. New template `BRIEF-notes.md`. `vt_check.py` warns of hedges, image numbers, note ids and mentions of the literal or readable version in footnotes. Skills `vt-check`, `vt-apparatus`, `vt-book` and the coordinator; Japanese notes; Kuki case study.
 
